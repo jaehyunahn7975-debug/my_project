@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1761192466.233581036, "rt":5.72, "ut":5.83, "st":0.31}}
+{"vcselab":{"timestamp_begin":1761192472.002628868, "rt":0.16, "ut":0.11, "st":0.04}}
+{"link":{"timestamp_begin":1761192472.201554462, "rt":0.54, "ut":0.44, "st":0.11}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1761192465.915426363}
+{"VCS_COMP_START_TIME": 1761192465.915426363}
+{"VCS_COMP_END_TIME": 1761192472.827398876}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale=1ns/100ps -l comp.log -ntb_opts uvm-1.2 ../tb/ubus_pkg.sv ../tb/ubus_tb_top.sv +define+UVM_NO_DEPRECATED+UVM_OBJECT_MUST_HAVE_CONSTRUCTOR+"}
+{"vcs1": {"peak_mem": 553236}}
+{"vcselab": {"peak_mem": 239008}}
