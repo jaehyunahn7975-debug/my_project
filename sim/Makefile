@@ -1,11 +1,14 @@
 # Makefile for UVM Lab1
 
 test = test_base
-program_path = .
-PROGRAM_TOP = ${program_path}/test.sv
+program_path = ../tb
+PROGRAM_TOP = ${program_path}/ubus_tb_top.sv
+#package_path = ./packages
+package_path = ../tb
+PACKAGES = ${package_path}/ubus_pkg.sv
 TEST_TOP = ${PACKAGES} ${PROGRAM_TOP}
 log = simv.log
-verbosity = UVM_MEDIUM
+verbosity = UVM_HIGH
 uvm_ver = uvm-1.2
 seed = 1
 defines =
@@ -22,7 +25,7 @@ runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +
 
 all: simv run
 
-simv compile: *.sv ${TEST_TOP}
+simv compile: ../tb/*.sv ${TEST_TOP}
 ifeq ($(CES64),TRUE)
 	vcs -full64 ${compile_switches}
 	@echo "Compiled in 64-bit mode"
