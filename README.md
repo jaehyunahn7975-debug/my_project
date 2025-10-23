@@ -1,4 +1,11 @@
 # SSUVM
+## 프로젝트 목적 : UVM Testbench를 이용한 UBUS Protocol VIP 구현
+## 프로젝트 구조 : 기본적인 UVM Testbench구조에 Master Vip&Slave VIP가 Bypass DUT에 의해 서로를 검증하는 구조
+
+### 현재진행상황 : Test,Environment구현 완료료
+### 개인 branch 현황 전민태-JMT , 안재현-JH
+
+#### Master agent : 안재현, Slave agent : 전민태 작업 예정정
 
 
 
