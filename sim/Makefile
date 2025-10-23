@@ -1,4 +1,4 @@
-# Makefile for UVM Lab1
+# Makefile for UVM
 
 test = test_base
 program_path = ../tb
