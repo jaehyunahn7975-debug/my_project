@@ -16,16 +16,17 @@ uvm_defines = UVM_NO_DEPRECATED+UVM_OBJECT_MUST_HAVE_CONSTRUCTOR
 plus = 
 option = UVM_TR_RECORD +UVM_LOG_RECORD
 trace =
-
+rtl_path = ../tb
+DUT = $(rtl_path)/ubus_if.sv
 # Set default 64bit!
 CES64 = TRUE
 
-compile_switches = -sverilog -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${TEST_TOP} +define+${uvm_defines}+${defines}
+compile_switches = -sverilog -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
 runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option}
 
 all: simv run
 
-simv compile: ../tb/*.sv ${TEST_TOP}
+simv compile: ../tb/*.sv ${TEST_TOP} ${DUT}
 ifeq ($(CES64),TRUE)
 	vcs -full64 ${compile_switches}
 	@echo "Compiled in 64-bit mode"
