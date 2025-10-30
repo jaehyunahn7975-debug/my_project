@@ -1,4 +1,3 @@
-
 class ubus_slave_driver extends uvm_driver #(ubus_transfer);
   `uvm_component_utils(ubus_slave_driver)
 
