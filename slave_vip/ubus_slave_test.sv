@@ -1,0 +1,35 @@
+class ubus_slave_test extends uvm_test;
+    `uvm_component_utils(ubus_slave_test)
+    ubus_slave_env	    env;
+    ubus_slave_sequence	    seq;
+
+    function new(string name, uvm_component parent);
+	super.new(name, parent);
+    endfunction
+
+    function void build_phase(uvm_phase phase);
+	super.build_phase(phase);
+	env = ubus_slave_env::type_id::create("env", this);
+	seq = ubus_slave_sequence::type_id::create("seq", this);
+    endfunction
+
+
+    function void end_of_elaboration_phase(uvm_phase phase);
+	uvm_config_db#(uvm_object_wrapper)::set(this,"env.slave_agent.sequencer.run_phase","default_sequence",ubus_slave_sequence::type_id::get());
+    endfunction
+
+    task run_phase(uvm_phase phase);
+	phase.raise_objection(this);
+	    for (int i=0; i < 1; i++) begin
+		ubus_transfer tr = ubus_transfer::type_id::create($sformatf("tr_%d",i));
+		assert(tr.randomize());
+		env.slave_agent.sequencer.request_fifo.put(tr);
+	    end
+	    #5;
+	phase.drop_objection(this);
+    endtask
+
+endclass
+
+
+

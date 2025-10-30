@@ -1,6 +1,6 @@
 # Makefile for UVM
 
-test = test_base
+test = ubus_slave_test
 program_path = ../tb
 PROGRAM_TOP = ${program_path}/ubus_tb_top.sv
 #package_path = ./packages
@@ -28,7 +28,7 @@ all: simv run
 
 simv compile: ../tb/*.sv ${TEST_TOP} ${DUT}
 ifeq ($(CES64),TRUE)
-	vcs -full64 ${compile_switches}
+	vcs -full64 ${compile_switches} 
 	@echo "Compiled in 64-bit mode"
 else
 	vcs ${compile_switches}
