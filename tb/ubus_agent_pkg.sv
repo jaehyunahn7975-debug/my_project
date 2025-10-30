@@ -1,4 +1,4 @@
-package ubus_pkg;
+package ubus_agent_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
   
@@ -8,8 +8,6 @@ package ubus_pkg;
   `include "../master_vip/ubus_master_driver.sv"
   `include "../master_vip/ubus_master_sequence.sv"
   `include "../master_vip/ubus_master_agent.sv"
-  `include "../tb/ubus_env.sv"
-  `include "../tb/ubus_test.sv"
 endpackage
 
 
