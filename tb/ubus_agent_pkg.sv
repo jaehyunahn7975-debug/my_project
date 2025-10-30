@@ -8,6 +8,12 @@ package ubus_agent_pkg;
   `include "../master_vip/ubus_master_driver.sv"
   `include "../master_vip/ubus_master_sequence.sv"
   `include "../master_vip/ubus_master_agent.sv"
+  `include "../slave_vip/ubus_slave_sequencer.sv"
+  `include "../slave_vip/ubus_slave_monitor.sv"
+  `include "../slave_vip/ubus_slave_driver.sv"
+  `include "../slave_vip/ubus_slave_sequence.sv"
+  `include "../slave_vip/ubus_slave_agent.sv"
+
 endpackage
 
 
