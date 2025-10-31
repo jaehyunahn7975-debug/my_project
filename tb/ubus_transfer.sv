@@ -16,6 +16,7 @@ class ubus_transfer extends uvm_sequence_item;
 
 // ----------	    Constraint	   ---------- \\
   constraint cst_size   { size		inside	{1,2,4,8}   ;}
+  constraint cst_rdwr   { {write,read}	!=	2'b11	    ;}
   constraint cst_data   { data.size()	==	size	    ;}
   constraint cst_state  { state.size()	inside	{[1:8]}	    ;}
 

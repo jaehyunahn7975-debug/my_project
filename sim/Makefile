@@ -47,6 +47,10 @@ environment:
 	cp ../../solutions/lab1/input_agent.sv .
 	cp ../../solutions/lab1/driver.sv .
 
+verdi:
+	verdi -play debug_files/${cmd} -nologo &
+
+
 solution: nuke
 	cp ../../solutions/lab1/*.sv .
 

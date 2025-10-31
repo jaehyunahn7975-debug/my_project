@@ -18,7 +18,9 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
   task run_phase(uvm_phase phase);
     ubus_transfer tr;
     forever begin
+      `uvm_info("Driver", "before_get_next_item",UVM_LOW)
       seq_item_port.get_next_item(tr);
+      `uvm_info("Driver", "get_next_item",UVM_LOW)
       drive_transfer(tr);
       seq_item_port.item_done(tr);
     end   

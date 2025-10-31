@@ -24,7 +24,7 @@ class ubus_slave_monitor extends uvm_monitor;
     req.size = vif.ubus_size;
     req.error= 0;
     request_aport.write(req);
-    `uvm_info("MONITOR", $sformatf("Monitored request addr=%0h size=%0d", req.addr, req.size), UVM_LOW)
+    `uvm_info("MONITOR", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_LOW)
     end
   endtask
 

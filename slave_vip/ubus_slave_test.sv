@@ -11,6 +11,7 @@ class ubus_slave_test extends uvm_test;
 	super.build_phase(phase);
 	env = ubus_slave_env::type_id::create("env", this);
 	seq = ubus_slave_sequence::type_id::create("seq", this);
+	uvm_top.print_topology();
     endfunction
 
 
@@ -20,12 +21,18 @@ class ubus_slave_test extends uvm_test;
 
     task run_phase(uvm_phase phase);
 	phase.raise_objection(this);
-	    for (int i=0; i < 1; i++) begin
+//fork
+//seq.start(env.slave_agent.sequencer);
+//join_none
+	    for (int i=0; i < 10; i++) begin
 		ubus_transfer tr = ubus_transfer::type_id::create($sformatf("tr_%d",i));
 		assert(tr.randomize());
+		tr.print();
+		uvm_root::get().print_topology();
 		env.slave_agent.sequencer.request_fifo.put(tr);
+		`uvm_info("Request Queue", "PUT item from FIFO",UVM_LOW)
 	    end
-	    #5;
+	    #50;
 	phase.drop_objection(this);
     endtask
 
