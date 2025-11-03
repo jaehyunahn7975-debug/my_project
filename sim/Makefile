@@ -21,7 +21,7 @@ DUT = $(rtl_path)/ubus_if.sv
 # Set default 64bit!
 CES64 = TRUE
 
-compile_switches = -sverilog -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
+compile_switches = -sverilog -q -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
 runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option}
 
 all: simv run
@@ -46,6 +46,10 @@ environment:
 	cp ../../solutions/lab1/router_env.sv .
 	cp ../../solutions/lab1/input_agent.sv .
 	cp ../../solutions/lab1/driver.sv .
+
+verdi:
+	verdi -play debug_files/${cmd} -nologo &
+
 
 solution: nuke
 	cp ../../solutions/lab1/*.sv .

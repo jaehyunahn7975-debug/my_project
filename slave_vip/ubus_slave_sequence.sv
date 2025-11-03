@@ -13,8 +13,11 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
   task body();
     forever begin
     p_sequencer.request_fifo.get(req);
+//  `uvm_info("Request Queue", "GOT item from FIFO",UVM_LOW)
+    start_item(req);
+    rsp.copy(req);
+    rsp.print();
     req.print();
-    start_item(rsp);
     finish_item(rsp);
     end
   endtask
