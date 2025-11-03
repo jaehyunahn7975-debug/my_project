@@ -1,6 +1,6 @@
 class ubus_slave_test extends uvm_test;
     `uvm_component_utils(ubus_slave_test)
-    ubus_env	    env;
+    ubus_slave_env	    env;
     ubus_slave_sequence	    seq;
 
     function new(string name, uvm_component parent);
