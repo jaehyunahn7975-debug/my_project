@@ -4,8 +4,11 @@ class ubus_slave_sequencer extends uvm_sequencer #(ubus_transfer);
 
   function new(string name="ubus_slave_sequencer", uvm_component parent=null);
     super.new(name, parent);
-    request_fifo = new("request_fifo", this);
   endfunction: new
 
+  function void build_phase(uvm_phase phase);
+    super.buiild_phase(phase);
+    request_fifo = new("request_fifo", this);
+  endfunction: build_phase
 
 endclass: ubus_slave_sequencer

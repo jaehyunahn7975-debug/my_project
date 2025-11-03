@@ -3,10 +3,18 @@ class ubus_slave_monitor extends uvm_monitor;
 
   ubus_transfer req;
   virtual ubus_if vif;
+
+  uvm_analysis_port #(ubus_transfer) item_collected_port;
   uvm_analysis_port #(ubus_transfer) request_aport;
+
+  typedef enum {IDLE, ADDR_PHASE, DATA_PHASE, COMPLETE} monitor_state_e;
+  monitor_state_e current_state = IDLE;
+  int data_beat_count = 0;
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
-    `uvm_info("TRACE", $sformatf("%m"), UVM_HIGH);
+    item_collected_port = new("item_collected_port", this);
+    request_aport = new("request_aport", this);
   endfunction: new
 
   function void build_phase(uvm_phase phase);
@@ -20,11 +28,21 @@ class ubus_slave_monitor extends uvm_monitor;
   task run_phase(uvm_phase phase);
     forever begin
     @(posedge vif.ubus_clock);
-    req.addr = vif.ubus_addr;
-    req.size = vif.ubus_size;
-    req.error= 0;
-    request_aport.write(req);
-    `uvm_info("MONITOR", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_LOW)
+      if (vif.ubus_read || vif_ubus_write) begin
+	req.addr    = vif.ubus_addr;
+	req.size    = 2**vif.ubus_size;
+	req.read    = vif.ubus_read;
+	req.write   = vif.ubus_write;
+	req.data    = new[req.size];
+	request_aport.write(req);
+	if (req.read) begin
+	  collect_delayed_read_data(req);
+	end else if (req.write) begin
+	  collect_write_data_immediately(req);
+	end
+	item_collected_port.write(req);
+	`uvm_info("MONITOR", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_LOW)
+      end
     end
   endtask
 
