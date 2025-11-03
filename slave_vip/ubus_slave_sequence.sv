@@ -1,6 +1,7 @@
 class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
   `uvm_object_utils(ubus_slave_sequence)
   `uvm_declare_p_sequencer(ubus_slave_sequencer)
+  int unsigned m_mem[int unsigned];
   ubus_transfer req;
   ubus_transfer rsp;
 
@@ -10,15 +11,28 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     rsp = ubus_transfer::type_id::create("rsp");
   endfunction
 
-  task body();
+  virtual task body();
     forever begin
     p_sequencer.request_fifo.get(req);
-//  `uvm_info("Request Queue", "GOT item from FIFO",UVM_LOW)
-    start_item(req);
     rsp.copy(req);
-    rsp.print();
-    req.print();
+    rsp.data = new[req.size];
+    rsp.error = 0;
+    rsp.wait_state = new[req.size];
+    for (int i = 0; i < req.size; i++) begin
+      rsp.wait_state[i] = 1;
+      if (req.write) begin
+	m_mem[req.addr + i] = req.data[i];
+      end
+      if (req.read) begin
+	if (!m_mem.exists(req.addr + i))
+	  m_mem[req.addr + i] = $urandom_range(8'h10, 8'hff);
+	  rsp.data[i] = m_mem[req.addr + i];
+	end
+      end
+    end
+    start_item(rsp);
     finish_item(rsp);
     end
   endtask
+
 endclass:ubus_slave_sequence
