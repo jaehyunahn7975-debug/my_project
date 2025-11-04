@@ -48,7 +48,7 @@ task run_phase(uvm_phase phase);
 			req.write = vif.ubus_write;
 			req.data = new[req.size];
 			for(int i = 0; i < req.size; i++) begin
-				while (vif.ubus_wait != 0) @(posedge vif.ubus_clock);
+				while (vif.ubus_state != 0) @(posedge vif.ubus_clock);
 				req.data[i] = vif.ubus_data;
 			end
 			item_collected_port.write(req);
