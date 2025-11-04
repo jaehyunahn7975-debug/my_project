@@ -48,7 +48,7 @@ environment:
 	cp ../../solutions/lab1/driver.sv .
 
 verdi:
-	verdi -play debug_files/${cmd} -nologo &
+	verdi -ssf test.fsdb &
 
 
 solution: nuke
