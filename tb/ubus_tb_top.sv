@@ -2,6 +2,10 @@
 module ubus_tb_top;
 // ---------- UVM Package Import     ---------- \\
   import uvm_pkg::*;
+  import ubus_agent_pkg::*;
+  import ubus_env_pkg::*;
+  import ubus_test_pkg::*;
+
   ubus_if vif();
 
   initial vif.ubus_clock = 0;

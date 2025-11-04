@@ -35,7 +35,7 @@ function void build_phase(uvm_phase phase);
 task run_phase(uvm_phase phase);
 	forever begin
 		@(posedge vif.ubus_clock);
-		if (vif.ubus_read || vif.ubus_clock); begin
+		if (vif.ubus_read || vif.ubus_clock) begin
 			req = ubus_transfer::type_id::create("req");
 			req.addr = vif.ubus_addr;
 			case (vif.ubus_size)

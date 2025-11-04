@@ -19,7 +19,6 @@ class ubus_slave_monitor extends uvm_monitor;
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    request_aport = new("request_aport", this);
     req = ubus_transfer::type_id::create("req");
     if (!uvm_config_db#(virtual ubus_if)::get(this, "","vif", vif))
     `uvm_fatal("NOVIF", "virtual interface not set for monitor");

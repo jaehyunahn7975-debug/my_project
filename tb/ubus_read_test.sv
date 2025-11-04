@@ -10,7 +10,7 @@ class ubus_read_test extends uvm_test;
 	//component creation&configuration
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
-		env = ubus_master_env::type_id::create("env", this);
+		env = ubus_env::type_id::create("env", this);
 		uvm_config_db#(uvm_object_wrapper)::set(this, "env.master_agent.sequencer.run_phase", "default_sequence", ubus_master_read_word_seq::type_id::get());
 		uvm_config_db#(uvm_object_wrapper)::set(this, "env.slave_agent.sequencer.run_phase", "default_sequence", ubus_slave_sequence::type_id::get());
 	endfunction
