@@ -27,4 +27,5 @@ class ubus_write_test extends uvm_test;
 		#1000ns;
 		phase.drop_objection(this);
 	endtask
+endclass
 
