@@ -25,3 +25,4 @@ class ubus_read_test extends uvm_test;
 		#1000ns;
 		phase.drop_objection(this);
 	endtask
+endclass: ubus_read_test
