@@ -17,8 +17,8 @@ class scoreboard extends uvm_scoreboard;
     item_collected_export = new("item_collected_export", this);
   endfunction
 
-  function void write(ubus_trans trans);
-    memory_verifiy(trans);
+  function void write(ubus_transfer trans);
+    memory_verify(trans);
   endfunction
 
   protected function void memory_verify(input ubus_transfer trans);
