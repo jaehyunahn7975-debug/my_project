@@ -35,11 +35,11 @@ class ubus_slave_monitor extends uvm_monitor;
 	req.write   = vif.ubus_write;
 	req.data    = new[req.size];
 	request_aport.write(req);
-	if (req.read) begin
-	  collect_delayed_read_data(req);
-	end else if (req.write) begin
-	  collect_write_data_immediately(req);
-	end
+//	if (req.read) begin
+//	  collect_delayed_read_data(req);
+//	end else if (req.write) begin
+//	  collect_write_data_immediately(req);
+//	end
 	item_collected_port.write(req);
 	`uvm_info("MONITOR", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_LOW)
       end
