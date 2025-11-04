@@ -28,7 +28,7 @@ class ubus_slave_monitor extends uvm_monitor;
   task run_phase(uvm_phase phase);
     forever begin
     @(posedge vif.ubus_clock);
-      if (vif.ubus_read || vif_ubus_write) begin
+      if (vif.ubus_read || vif.ubus_write) begin
 	req.addr    = vif.ubus_addr;
 	req.size    = 2**vif.ubus_size;
 	req.read    = vif.ubus_read;

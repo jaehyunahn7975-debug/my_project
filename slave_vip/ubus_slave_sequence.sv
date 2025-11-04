@@ -17,9 +17,9 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     rsp.copy(req);
     rsp.data = new[req.size];
     rsp.error = 0;
-    rsp.wait_state = new[req.size];
+    rsp.state = new[req.size];
     for (int i = 0; i < req.size; i++) begin
-      rsp.wait_state[i] = 1;
+      rsp.state[i] = 1;
       if (req.write) begin
 	m_mem[req.addr + i] = req.data[i];
       end
@@ -32,7 +32,6 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     end
     start_item(rsp);
     finish_item(rsp);
-    end
   endtask
 
 endclass:ubus_slave_sequence
