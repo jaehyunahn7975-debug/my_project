@@ -40,9 +40,10 @@ class ubus_slave_monitor extends uvm_monitor;
 //	  collect_write_data_immediately(req);
 //	end
 	item_collected_port.write(req);
-	`uvm_info("MONITOR", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_LOW)
+	`uvm_info("SLV_MON", $sformatf("Monitored request addr=%h size=%d", req.addr, req.size), UVM_MEDIUM)
       end
     end
+    `uvm_info("SLV_MON", "Run Phase Check", UVM_MEDIUM)
   endtask
 
 endclass: ubus_slave_monitor

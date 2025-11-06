@@ -35,8 +35,8 @@ function void build_phase(uvm_phase phase);
 task run_phase(uvm_phase phase);
 	forever begin
 		@(posedge vif.ubus_clock);
-		if (vif.ubus_read || vif.ubus_clock) begin
-			req = ubus_transfer::type_id::create("req");
+		if (vif.ubus_read || vif.ubus_write) begin
+			ubus_transfer req = ubus_transfer::type_id::create("req");
 			req.addr = vif.ubus_addr;
 			case (vif.ubus_size)
 				2'b00 : req.size = 1;
@@ -55,6 +55,7 @@ task run_phase(uvm_phase phase);
 		end
 	end
 
+`uvm_info("MST_MON", "Run Phase Check", UVM_MEDIUM)
 endtask
 
 

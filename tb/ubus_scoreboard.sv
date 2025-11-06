@@ -40,6 +40,6 @@ class scoreboard extends uvm_scoreboard;
   endfunction
 
   virtual function void report_phase(uvm_phase phase);
-  `uvm_info("SCOREBOARD", $sformatf("Final Report: %d writes, $d reads", num_writes, num_reads), UVM_LOW)
+  `uvm_info("SCOREBOARD", $sformatf("Final Report: %0d writes, $0d reads", num_writes, num_reads), UVM_LOW)
   endfunction
 endclass

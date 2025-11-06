@@ -19,7 +19,7 @@ task body();
 		start_item(tr);
 		finish_item(tr);
 	end
-	`uvm_info("SEQ", $sformatf("Randomized tr: %s", tr.sprint()), UVM_LOW)
+	`uvm_info("SEQ", $sformatf("Randomized tr: %s", tr.sprint()), UVM_MEDIUM)
 endtask
 
 endclass

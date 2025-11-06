@@ -2,7 +2,7 @@ class ubus_transfer extends uvm_sequence_item;
 
 // ----------     Key Fields        ---------- \\
   rand bit	    [15:0]  addr	;
-  rand bit unsigned [1:0]   size	;
+  rand int unsigned         size	;
   rand bit		    read	; 
   rand bit		    write	; 
   rand bit	    [ 7:0]  data    []	;
