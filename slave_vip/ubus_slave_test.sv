@@ -30,10 +30,11 @@ class ubus_slave_test extends uvm_test;
 		tr.print();
 		uvm_root::get().print_topology();
 		env.slave_agent.sequencer.request_fifo.put(tr);
-		`uvm_info("Request Queue", "PUT item from FIFO",UVM_LOW)
+		`uvm_info("Request Queue", "PUT item from FIFO",UVM_MEDIUM)
 	    end
 	    #50;
 	phase.drop_objection(this);
+    `uvm_info("SLV_TST", "Run Phase Check", UVM_MEDIUM)
     endtask
 
 endclass
