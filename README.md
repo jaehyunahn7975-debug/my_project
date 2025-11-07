@@ -10,7 +10,17 @@
 ### 4주차 진행상황 : Master&Slave 통합 완료 및 상호작용 검증 중
 
 ### 5주차 예정     : Virtual Sequence 사용, 환경 구동
-### 6주차 예정     : Functional Coverage 구현 및 측정정
+### 6주차 예정     : Functional Coverage 구현 및 측정
+
+|  주차 |  구분 | 내용 요약                             | 주요 산출물/포인트                                  |
+| --: | :-: | --------------------------------- | ------------------------------------------- |
+| 1주차 |  진행 | VIP 구조 설계, Git 환경 설정              | 리포지토리/브랜치 전략 수립, 기본 디렉터리 트리                 |
+| 2주차 |  진행 | Test, Environment, Transaction 구현 | `ubus_transfer`, 기본 `env/test` 스켈레톤, 컴파일 통과 |
+| 3주차 |  진행 | 개인별 Agent 구현 완료                   | `master_agent`, `slave_agent` 클래스/포트 배선     |
+| 4주차 |  진행 | Master & Slave 통합, 상호작용 검증 중      | 시퀀서–드라이버 TLM 연결, 모니터 AP 이벤트 확인              |
+| 5주차 |  예정 | Virtual Sequence로 환경 구동           | Top-level virtual seq 설계/기본 시나리오 실행         |
+| 6주차 |  예정 | Functional Coverage 구현 및 측정       | 커버그룹/크로스 정의, 커버리지 리포트 산출                    |
+
 ------------------------------------------------
 ### 개인 branch: 전민태-JMT , 안재현-Jh_branch
 
