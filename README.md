@@ -9,9 +9,9 @@
 |  주차 |  구분 | 내용 요약                             | 주요 산출물/포인트                                  |
 | --: | :-: | --------------------------------- | ------------------------------------------- |
 | 1주차 |  진행 | VIP 구조 설계 및 프로젝트 계획 수립  | 리포지토리/브랜치 전략 수립, 기본 디렉터리 트리                 |
-| 2주차 |  진행 | Git환경 설정 및 Test, Environment, Transaction 구현 | `ubus_transfer`, 기본 `env/test` 스켈레톤, 컴파일 통과 |
+| 2주차 |  진행 | Git환경 설정 및 Test, Environment, Transaction 구현 | `ubus_transfer`, 기본 `env/test`, 컴파일 통과 |
 | 3주차 |  진행 | 개인별 Agent 구현 완료                   | `master_agent`, `slave_agent` 클래스/포트 배선     |
-| 4주차 |  진행 | Master & Slave 통합, 상호작용 검증 완료, Scoreboard 연결 중중      | 시퀀서–드라이버 TLM 연결, 모니터 AP 이벤트 확인              |
+| 4주차 |  진행 | Master & Slave 통합, 상호작용 검증 완료, Scoreboard 연결 중중      | 시퀀서–드라이버 TLM 연결, 모니터 확인              |
 | 5주차 |  예정 | Virtual Sequence로 환경 구동           | Top-level virtual seq 설계/기본 시나리오 실행         |
 | 6주차 |  예정 | Functional Coverage 구현 및 측정       | 커버그룹/크로스 정의, 커버리지 리포트 산출                    |
 
@@ -25,15 +25,15 @@
 
 위치 : sim directory
 * 컴파일 및 시뮬레이션 실행
+```
+  make test = ubus_write_test'
 
-  'make test = ubus_write_test'
-
-  'make test = ubus_read_test'
-
+  make test = ubus_read_test'
+```
 * 파형 확인
-
-  'verdi -ssf test.fsdb &'
-
+```
+  make verdi
+```
 **File Tree구조
 ```
 .
