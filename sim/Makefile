@@ -20,9 +20,10 @@ rtl_path = ../tb
 DUT = $(rtl_path)/ubus_if.sv
 # Set default 64bit!
 CES64 = TRUE
+COUNT ?= 10
 
 compile_switches = -sverilog -q -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
-runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option}
+runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option} +COUNT=${COUNT}
 
 all: clean simv run
 
