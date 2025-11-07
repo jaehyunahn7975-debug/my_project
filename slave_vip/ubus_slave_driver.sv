@@ -31,8 +31,10 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 	    vif.ubus_state  <= 0;
 	    vif.ubus_data   <= rsp.data[i];
 	    vif.ubus_bip    <= (i == rsp.size-1)? 0 : 1;
+	    vif.ubus_error  <= rsp.error;
 	    `uvm_info("SLV_DRV", "PUT DATA INTERFACE", UVM_MEDIUM)
 	    @(posedge vif.ubus_clock);
+	    vif.ubus_error  <= 'z;
 	end
 //	`uvm_info("SLV_DRV", "PUT DATA INTERFACE END", UVM_LOW) 
 //	vif.ubus_data   <= 'z;
