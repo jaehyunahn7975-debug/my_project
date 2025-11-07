@@ -20,6 +20,7 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	    req.randomize();
 	    req.write	= 1;
 	    req.read	= 0;
+	    req.error   = 0;
 	    req.print();
 	    finish_item(req);
 	end
