@@ -1,74 +1,70 @@
 class ubus_master_driver extends uvm_driver #(ubus_transfer);
 
-	//---UVM FACTORY --//
-	
-`uvm_component_utils(ubus_master_driver)
+    //---UVM FACTORY --//
+    `uvm_component_utils(ubus_master_driver)
 
-//--create envirionment--/
+    //--create envirionment--/
+    virtual ubus_if	vif;
 
-virtual ubus_if vif;
-
-//----constructor---//
-function new(string name, uvm_component parent);
+    //----constructor---//
+    function new(string name, uvm_component parent);
 	super.new(name, parent);
-endfunction
+    endfunction
 
-function void build_phase(uvm_phase phase);
+    function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
 	if(!uvm_config_db#(virtual ubus_if)::get(this, "", "vif", vif)) begin
-		`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance") end
-	endfunction
+		`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
+	end
+    endfunction
 
-//---simulation execution --//
-task run_phase(uvm_phase phase);
-	ubus_transfer req;
-	ubus_transfer rsp;
+    //---simulation execution --//
+    task run_phase(uvm_phase phase);
+	ubus_transfer	req;
+	ubus_transfer	rsp;
 	forever begin
-		seq_item_port.get_next_item(req);
-		drive_transfer(req);
-		`uvm_info("MST_DRV", "DRIVER DRIVE TRANSFER Check", UVM_MEDIUM)
-		rsp = ubus_transfer::type_id::create("rsp");
-		rsp.copy(req);
-		rsp.set_id_info(req);
-		seq_item_port.item_done();
-		seq_item_port.put_response(rsp);
+	    seq_item_port.get_next_item(req);
+	    drive_transfer(req);
+	    `uvm_info("MST_DRV", "DRIVER DRIVE TRANSFER Check", UVM_MEDIUM)
+	    rsp = ubus_transfer::type_id::create("rsp");
+	    rsp.copy(req);
+	    rsp.set_id_info(req);
+	    seq_item_port.item_done();
+	    seq_item_port.put_response(rsp);
 	end
 	`uvm_info("MST_DRV", "Run Phase Check", UVM_MEDIUM)
-endtask
+    endtask
 
-task drive_transfer(ubus_transfer tr);
+    task drive_transfer(ubus_transfer tr);
 	//address phase//
 	@(posedge vif.ubus_clock);
-	vif.ubus_addr <= tr.addr;
-	vif.ubus_size <= (tr.size == 1) ? 2'b00: (tr.size == 2) ? 2'b01 : (tr.size == 4) ? 2'b10 : (tr.size == 8) ? 2'b11 : 2'b00;
-	vif.ubus_write <= tr.write;
-	vif.ubus_read <= tr.read;
+	vif.ubus_addr	<= tr.addr;
+	vif.ubus_size	<= (tr.size == 1) ? 2'b00: (tr.size == 2) ? 2'b01 : (tr.size == 4) ? 2'b10 : (tr.size == 8) ? 2'b11 : 2'b00;
+	vif.ubus_write	<= tr.write;
+	vif.ubus_read	<= tr.read;
 	
 	//data phase//
 	if (tr.write) begin
-		for(int i = 0; i< tr.size; i++) begin
+	    for(int i = 0; i < tr.size; i++) begin
 		@(posedge vif.ubus_clock);
-		vif.ubus_data <= tr.data[i];
-		vif.ubus_bip    <= (i == tr.size-1)? 0 : 1;
-
-	end
-end else if (tr.read) begin
-	if (tr.data.size() != tr.size)
-	tr.data = new[tr.size];
-	for ( int i = 0; i < tr.size; i++) begin
+		vif.ubus_data	<= tr.data[i];
+		vif.ubus_bip	<= (i == tr.size-1)? 0 : 1;
+	    end
+	end else if (tr.read) begin
+	    if (tr.data.size() != tr.size) tr.data = new[tr.size];
+	    for ( int i = 0; i < tr.size; i++) begin
 		@(posedge vif.ubus_clock);
 		tr.data[i] = vif.ubus_data;
+	    end
 	end
-end
-//deassert //
-@(posedge vif.ubus_clock);
-vif.ubus_write <= 0;
-vif.ubus_read <= 0;
-vif.ubus_addr <= 'z;
-vif.ubus_size <= 'z;
-vif.ubus_data <= 'z;
-endtask
-
+	//deassert //
+	@(posedge vif.ubus_clock);
+	vif.ubus_write	<= 0;
+	vif.ubus_read	<= 0;
+	vif.ubus_addr	<= 'z;
+	vif.ubus_size	<= 'z;
+	vif.ubus_data	<= 'z;
+    endtask
 endclass
 
 

@@ -1,46 +1,46 @@
 class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
-  `uvm_object_utils(ubus_slave_sequence)
-  `uvm_declare_p_sequencer(ubus_slave_sequencer)
-  int unsigned m_mem[int unsigned];
-  ubus_transfer req;
-  ubus_transfer rsp;
-
-  function new(string name="ubus_slave_sequence");
-    super.new(name);
-    req = ubus_transfer::type_id::create("req");
-    rsp = ubus_transfer::type_id::create("rsp");
-  endfunction
-
-  virtual task body();
-    forever begin
-    p_sequencer.request_fifo.get(req);
-    rsp.addr = req.addr;
-    rsp.size = req.size;
-    rsp.read = req.read;
-    rsp.write= req.write;
-    rsp.data = new[req.size];
-    rsp.error = 0;
-    rsp.state = new[req.size];
-    for (int i = 0; i < req.size; i++) begin
-      rsp.state[i] = 1;
-      if (req.write) begin
-	`uvm_info("SLV_SEQ", "SEQUENCE WRITE DATA BRING", UVM_MEDIUM)
-	m_mem[req.addr + i] = req.data[i];
-      end
-      if (req.read) begin
-	`uvm_info("SLV_SEQ", "SEQUENCE READ DATA BRING", UVM_MEDIUM)
-	if (!m_mem.exists(req.addr + i)) begin
-	  m_mem[req.addr + i] = $urandom_range(8'h10, 8'hff);
-	  rsp.data[i] = m_mem[req.addr + i];
+    `uvm_object_utils(ubus_slave_sequence)
+    `uvm_declare_p_sequencer(ubus_slave_sequencer)
+    int unsigned m_mem[int unsigned];
+    ubus_transfer req;
+    ubus_transfer rsp;
+    
+    function new(string name="ubus_slave_sequence");
+	super.new(name);
+	req = ubus_transfer::type_id::create("req");
+	rsp = ubus_transfer::type_id::create("rsp");
+    endfunction
+    
+    virtual task body();
+	forever begin
+	    p_sequencer.request_fifo.get(req);
+	    rsp.addr = req.addr;
+	    rsp.size = req.size;
+	    rsp.read = req.read;
+	    rsp.write= req.write;
+	    rsp.data = new[req.size];
+	    rsp.error = 0;
+	    rsp.state = new[req.size];
+	    for (int i = 0; i < req.size; i++) begin
+	        rsp.state[i] = 1;
+	        if (req.write) begin
+	        `uvm_info("SLV_SEQ", "SEQUENCE WRITE DATA BRING", UVM_MEDIUM)
+	        m_mem[req.addr + i] = req.data[i];
+	        end
+	        if (req.read) begin
+	    	`uvm_info("SLV_SEQ", "SEQUENCE READ DATA BRING", UVM_MEDIUM)
+	    	if (!m_mem.exists(req.addr + i)) begin
+	    	    m_mem[req.addr + i] = $urandom_range(8'h10, 8'hff);
+	    	    rsp.data[i] = m_mem[req.addr + i];
+	    	end
+	        end
+	    end
+	    start_item(rsp);
+	    rsp.print();
+	    finish_item(rsp);
+	    `uvm_info("SLV_SEQ", "SEQUENCE FINSIH ITEM", UVM_MEDIUM)
 	end
-      end
-    end
-    start_item(rsp);
-  //rsp.print();
-    finish_item(rsp);
-    `uvm_info("SLV_SEQ", "SEQUENCE FINSIH ITEM", UVM_MEDIUM)
-    end
-    `uvm_info("SLV_SEQ", "RUN Phase Check", UVM_MEDIUM)
-  endtask
+	`uvm_info("SLV_SEQ", "RUN Phase Check", UVM_MEDIUM)
+    endtask
 
 endclass:ubus_slave_sequence
