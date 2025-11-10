@@ -10,7 +10,7 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	if (!uvm_config_db#(int)::get(m_sequencer, "", "num_transactions", num_transactions)) begin
             `uvm_fatal("NO_CONFIG", "Failed to get num_transactions from config_db")
         end
-
+	set_automatic_phase_objection(1);
     endfunction
     
     virtual task body();
@@ -23,6 +23,8 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	    req.error   = 0;
 	    req.print();
 	    finish_item(req);
+
+	    `uvm_info("MSTR_SEQ", $sformatf("WRITE:addr=0x%0h, size=%0d, data = %0p", req.addr, req.size, req.data), UVM_MEDIUM)
 	end
 //	start_item(req);
 //	req.addr    = addr;
@@ -36,6 +38,6 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 //	req.data[3] = data[3];
 //	req.error   = 0;
 //	finish_item(req);
-	`uvm_info("MSTR_SEQ", $sformatf("WRITE:addr=0x%0h, size=%0d, data = %0p", req.addr, req.size, req.data), UVM_MEDIUM)
+  	#100ns;
     endtask
 endclass
