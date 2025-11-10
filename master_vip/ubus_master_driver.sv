@@ -47,6 +47,12 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	if (tr.write) begin
 	    for(int i = 0; i < tr.size; i++) begin
 		@(posedge vif.ubus_clock);
+	vif.ubus_write	<= 0;
+	vif.ubus_read	<= 0;
+	vif.ubus_addr	<= 'z;
+	vif.ubus_size	<= 'z;
+
+
 		vif.ubus_data	<= tr.data[i];
 		vif.ubus_bip	<= (i == tr.size-1)? 0 : 1;
 	    end
@@ -54,15 +60,16 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	    if (tr.data.size() != tr.size) tr.data = new[tr.size];
 	    for ( int i = 0; i < tr.size; i++) begin
 		@(posedge vif.ubus_clock);
+	vif.ubus_write	<= 0;
+	vif.ubus_read	<= 0;
+	vif.ubus_addr	<= 'z;
+	vif.ubus_size	<= 'z;
+
 		tr.data[i] = vif.ubus_data;
 	    end
 	end
 	//deassert //
 	@(posedge vif.ubus_clock);
-	vif.ubus_write	<= 0;
-	vif.ubus_read	<= 0;
-	vif.ubus_addr	<= 'z;
-	vif.ubus_size	<= 'z;
 	vif.ubus_data	<= 'z;
     endtask
 endclass

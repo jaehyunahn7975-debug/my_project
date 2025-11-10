@@ -22,9 +22,9 @@ class ubus_write_test extends uvm_test;
     endfunction
     //simulation execution
     task run_phase(uvm_phase phase);
-    	phase.raise_objection(this);
-    	#1000ns;
-    	phase.drop_objection(this);
+//  	phase.raise_objection(this);
+//  	#1000ns;
+//  	phase.drop_objection(this);
     	`uvm_info("WRT_TST", "Run Phase Check", UVM_MEDIUM)
     endtask
 

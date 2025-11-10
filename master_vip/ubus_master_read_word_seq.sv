@@ -8,6 +8,7 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 	if (!uvm_config_db#(int)::get(m_sequencer, "", "num_transactions", num_transactions)) begin
             `uvm_fatal("NO_CONFIG", "Failed to get num_transactions from config_db")
 	end
+	set_automatic_phase_objection(1);
     endfunction
     
     virtual task body();
@@ -21,6 +22,9 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 	    req.error   = 0;
 	    req.print();
 	    finish_item(req);
+	    get_response(rsp);
+	    `uvm_info("MST_SEQ", $sformatf("READ : addr = 0x%0h, size = %0d, data = %p", rsp.addr, rsp.size, rsp.data), UVM_MEDIUM)
+
 	end
 //	
 //	req.addr    = start_addr;
@@ -30,13 +34,12 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 //	req.data    = new[4];
 //	req.error   = 0;
 	
-	start_item(req);
-	`uvm_info("MST_SEQ", "SEQUENCE BEFORE FINISH ITEM", UVM_MEDIUM)
-	finish_item(req);
-	`uvm_info("MST_SEQ", "SEQUENCE AFTER FINISH ITEM", UVM_MEDIUM)
+//	start_item(req);
+//	`uvm_info("MST_SEQ", "SEQUENCE BEFORE FINISH ITEM", UVM_MEDIUM)
+//	finish_item(req);
+//	`uvm_info("MST_SEQ", "SEQUENCE AFTER FINISH ITEM", UVM_MEDIUM)
 	
-	get_response(rsp);
-	`uvm_info("MST_SEQ", $sformatf("READ : addr = 0x%0h, size = %0d, data = %p", rsp.addr, rsp.size, rsp.data), UVM_MEDIUM)
+  	#100ns;
     endtask
 
 endclass

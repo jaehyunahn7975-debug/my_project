@@ -14,6 +14,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     virtual task body();
 	forever begin
 	    p_sequencer.request_fifo.get(req);
+	    `uvm_info("SLV_SEQ", "SEQUENCE GET DATA", UVM_MEDIUM)
 	    rsp.addr = req.addr;
 	    rsp.size = req.size;
 	    rsp.read = req.read;
@@ -36,7 +37,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 	        end
 	    end
 	    start_item(rsp);
-	    rsp.print();
+//	    rsp.print();
 	    finish_item(rsp);
 	    `uvm_info("SLV_SEQ", "SEQUENCE FINSIH ITEM", UVM_MEDIUM)
 	end
