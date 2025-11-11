@@ -44,10 +44,24 @@ class ubus_master_monitor extends uvm_monitor;
 		req.read    = vif.ubus_read;
 		req.write   = vif.ubus_write;
 		req.data    = new[req.size];
-		for(int i = 0; i < req.size; i++) begin
-		    while (vif.ubus_state != 0) @(posedge vif.ubus_clock);
-		    req.data[i] = vif.ubus_data;
+		
+		//timing control//
+		if (req.write) begin
+		//write = posedge sample//
+		    for(int i = 0; i < req.size; i++ ) begin
+			@(posedge vif.ubus_clock);
+			req.data[i] = vif.ubus_data;
+		    end
 		end
+		else begin
+		//read state==0 wait//
+		    for (int i = 0; i< req.size; i++) begin
+			wait (vif.ubus_state == 0)
+			@(posedge vif.ubus_clock);
+			req.data[i] = vif.ubus_data;
+		    end
+		end
+		`uvm_info("MST_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%b", req.addr, req.size, req.read, req.write), UVM_LOW)
 		item_collected_port.write(req);
 	    end
 	end

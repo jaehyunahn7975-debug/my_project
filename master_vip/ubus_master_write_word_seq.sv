@@ -23,7 +23,7 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	    req.error   = 0;
 	    req.print();
 	    finish_item(req);
-
+	    get_response(rsp);
 	    `uvm_info("MSTR_SEQ", $sformatf("WRITE:addr=0x%0h, size=%0d, data = %0p", req.addr, req.size, req.data), UVM_MEDIUM)
 	end
 //	start_item(req);
