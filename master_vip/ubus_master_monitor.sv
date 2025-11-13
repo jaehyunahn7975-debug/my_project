@@ -56,7 +56,7 @@ class ubus_master_monitor extends uvm_monitor;
 		else begin
 		//read state==0 wait//
 		    for (int i = 0; i< req.size; i++) begin
-			wait (vif.ubus_state == 0)
+			wait (vif.ubus_state == 0);
 			@(posedge vif.ubus_clock);
 			req.data[i] = vif.ubus_data;
 		    end

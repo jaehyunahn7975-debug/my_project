@@ -19,10 +19,12 @@ class ubus_env extends uvm_env;
 
     function void connect_phase(uvm_phase phase);
 	super.connect_phase(phase);
-	master_env.master_agent.monitor.item_collected_port.connect(sb.item_collected_export);
-    	//slave_env.slave_agent.monitor.item_collected_port.connect(sb.item_collected_export);
-	`uvm_info("ENV.CONNECT", $sformatf("Connect Master -> SB : %s -> %s", master_env.master_agent.monitor.item_collected_port.get_full_name(), sb.item_collected_export.get_full_name()), UVM_LOW);
-	`uvm_info("ENV.CONNECT", $sformatf("Connect Slave -> SB : %s -> %s", slave_env.slave_agent.monitor.item_collected_port.get_full_name(), sb.item_collected_export.get_full_name()), UVM_LOW);
+	//master monitor -> exp
+	master_env.master_agent.monitor.item_collected_port.connect(sb.exp_imp);
+	`uvm_info("ENV.CONNECT", $sformatf("Connect Master -> SB : %s -> %s", master_env.master_agent.monitor.item_collected_port.get_full_name(), sb.exp_imp.get_full_name()), UVM_LOW);
+//slave monitor -> act
+    	slave_env.slave_agent.monitor.item_collected_port.connect(sb.act_imp);
+	`uvm_info("ENV.CONNECT", $sformatf("Connect Slave -> SB : %s -> %s", slave_env.slave_agent.monitor.item_collected_port.get_full_name(), sb.act_imp.get_full_name()), UVM_LOW);
     endfunction
 
 endclass

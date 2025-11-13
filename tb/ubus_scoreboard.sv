@@ -1,13 +1,12 @@
 class ubus_scoreboard extends uvm_scoreboard;
-    `uvm_component_utils_begin(ubus_scoreboard)
-    `uvm_field_int(num_writes, UVM_DEFAULT|UVM_DEC)
-    `uvm_field_int(num_reads, UVM_DEFAULT|UVM_DEC)
-    `uvm_component_utils_end
-    
-    uvm_analysis_imp #(ubus_transfer, ubus_scoreboard) item_collected_export;
+    `uvm_component_utils(ubus_scoreboard)
+//Two Input Chaneel = exp, act//
+    uvm_analysis_imp_exp #(ubus_transfer, ubus_scoreboard) exp_imp;
+    uvm_analysis_imp_act #(ubus_transfer, ubus_scoreboard) act_imp;
+//save exp data in memory//
     protected int num_writes	= 0;
     protected int num_reads	= 0;
-    protected int unsigned m_mem_expected[int unsigned];
+    protected int unsigned mem_expected[int unsigned];
     
     function new(string name, uvm_component parent);
 	super.new(name,parent);
@@ -15,36 +14,55 @@ class ubus_scoreboard extends uvm_scoreboard;
     
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
-	item_collected_export = new("item_collected_export", this);
+	exp_imp = new("exp_imp", this);
+	act_imp = new("act_imp", this);
     endfunction
-    
-    function void write(ubus_transfer tr);
-	`uvm_info("SB.RECV", $sformatf("Got trans: addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
-	if(tr.read) num_reads++;
-	if(tr.write) num_writes++;
-	memory_verify(tr);
-    endfunction
-    
-    protected function void memory_verify(input ubus_transfer tr);
-	for (int i=0; i < tr.size; i++) begin
-	    int unsigned addr = tr.addr + i;
-	    int unsigned data = tr.data[i];
-	    if(tr.read) begin
-		if(m_mem_expected.exists(addr)) begin
-		  assert(m_mem_expected[addr] == data) else
-		  `uvm_error("SCOREBOARD", "Data mismatch!")
-		end else begin
-		  m_mem_expected[addr] = data ;
-		end
-	    end
-	    if (tr.write) begin
-		m_mem_expected[addr] = data;
-	    end
-	    `uvm_info("SCOREBOARD", "GOOD Action", UVM_LOW)
+// doing transaction from master(exp)
+    function void write_exp(ubus_transfer tr);
+	`uvm_info("SB.EXP", $sformatf("EXP : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
+	if(tr.write) begin
+	    foreach(tr.data[i])
+		mem_expected[tr.addr+i] = tr.data[i];
+	    num_writes++;
 	end
     endfunction
+    //do transaction from slave(act)
+    function void write_act(ubus_transfer tr);
+	`uvm_info("SB.ACT", $sformatf("ACT : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
+//Act read data vs mem_expected 
+	if(tr.read) begin
+	    foreach(tr.data[i]) begin
+		int unsigned a = tr.addr + i;
+		if(mem_expected.exists(a)) begin
+		    assert(mem_expected[a] == tr.data[i]) 
+		    else `uvm_error("SCOREBOARD",$sformatf("READ mismatch @0x%0h exp=%0h act=%0h", a, mem_expected[a], tr.data[i]));
+		end 
+		else begin
+		//no exp : warning or reset
+		`uvm_warning("SCOREBOARD", $sformatf("No EXP for READ @0x%0h; adopting ACT as EXP", a))
+		mem_expected[a] = tr.data[i] ;
+		end
+	    end
+	    num_reads++;
+	end
+//act(real) write vs exp write
+	if (tr.write) begin
+	    foreach (tr.data[i]) begin
+		int unsigned a = tr.addr + i;
+		if(mem_expected.exists(a)) begin
+		    assert(mem_expected[a] == tr.data[i]) 
+		    else `uvm_error("SCOREBOARD",$sformatf("WRITE mismatch @0x%0h exp=%0h act=%0h", a, mem_expected[a], tr.data[i]));
+		end 
+		else begin
+		//no exp : warning or reset
+		`uvm_warning("SCOREBOARD", $sformatf("No EXP for WRITE @0x%0h; adopting ACT as EXP", a))
+		mem_expected[a] = tr.data[i] ;
+		end
+	    end
+    end
+    endfunction
     
-    virtual function void report_phase(uvm_phase phase);
+    function void report_phase(uvm_phase phase);
 	`uvm_info("SCOREBOARD", $sformatf("Final Report: %0d writes, %0d reads", num_writes, num_reads), UVM_LOW)
     endfunction
 
