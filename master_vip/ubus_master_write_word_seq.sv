@@ -5,6 +5,8 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
     rand bit [7:0]	data[4];
     int num_transactions; 
     
+    ubus_transfer	req;
+
     function new(string name = "ubus_master_write_word_seq");
     	super.new(name);
 	if (!uvm_config_db#(int)::get(m_sequencer, "", "num_transactions", num_transactions)) begin
@@ -14,8 +16,8 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
     endfunction
     
     virtual task body();
-	ubus_transfer req = ubus_transfer::type_id::create("req");
-	repeat (num_transactions) begin
+	req = ubus_transfer::type_id::create("req");
+//	repeat (num_transactions) begin
 	    start_item(req);
 	    req.randomize();
 	    req.write	= 1;
@@ -25,7 +27,7 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	    finish_item(req);
 	    get_response(rsp);
 	    `uvm_info("MSTR_SEQ", $sformatf("WRITE:addr=0x%0h, size=%0d, data = %0p", req.addr, req.size, req.data), UVM_MEDIUM)
-	end
+//	end
 //	start_item(req);
 //	req.addr    = addr;
 //	req.size    = 4;

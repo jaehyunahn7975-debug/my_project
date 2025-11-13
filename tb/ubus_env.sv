@@ -3,7 +3,7 @@ class ubus_env extends uvm_env;
     ubus_master_env master_env;
     ubus_slave_env slave_env;
     ubus_scoreboard sb;
-
+    ubus_virtual_sequencer  virtual_sequencer;
     `uvm_component_utils(ubus_env);
 
     function new(string name = "ubus_env", uvm_component parent = null);
@@ -15,6 +15,7 @@ class ubus_env extends uvm_env;
 	master_env = ubus_master_env::type_id::create("master_env", this);
 	slave_env  = ubus_slave_env::type_id::create("slave_env", this);
 	sb	   = ubus_scoreboard::type_id::create("ubus_scoreboard", this);
+	virtual_sequencer = ubus_virtual_sequencer::type_id::create("virtual_sequencer", this);
     endfunction
 
     function void connect_phase(uvm_phase phase);
@@ -25,6 +26,8 @@ class ubus_env extends uvm_env;
 //slave monitor -> act
     	slave_env.slave_agent.monitor.item_collected_port.connect(sb.act_imp);
 	`uvm_info("ENV.CONNECT", $sformatf("Connect Slave -> SB : %s -> %s", slave_env.slave_agent.monitor.item_collected_port.get_full_name(), sb.act_imp.get_full_name()), UVM_LOW);
+	virtual_sequencer.master_sequencer = master_env.master_agent.sequencer;
+	virtual_sequencer.slave_sequencer = slave_env.slave_agent.sequencer;
     endfunction
 
 endclass
