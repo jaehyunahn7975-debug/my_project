@@ -31,10 +31,11 @@ class ubus_slave_monitor extends uvm_monitor;
     
 //------simulation execution ---//
     task run_phase(uvm_phase phase);
+	ubus_transfer tr;
+	tr = ubus_transfer::type_id::create("slv_mon_tr");
 	forever begin
 	    @(posedge vif.ubus_clock);
 	    if (vif.ubus_read || vif.ubus_write) begin
-		ubus_transfer tr = ubus_transfer::type_id::create("slv_mon_tr");
 	    tr.addr    = vif.ubus_addr;
 	    tr.size    = 2**vif.ubus_size;
 	    tr.read    = vif.ubus_read;
@@ -47,14 +48,14 @@ class ubus_slave_monitor extends uvm_monitor;
 		    tr.data[i] = vif.ubus_data;
 		end
 	    end
-	    else begin
-		    //read : slave drive response
-		foreach(tr.data[i]) begin
-		    wait(vif.ubus_state == 0);
-		    @(posedge vif.ubus_clock);
-		    tr.data[i] = vif.ubus_data;
-		end
-	    end
+//	    if (tr.read) begin
+//		    //read : slave drive response
+//		foreach(tr.data[i]) begin
+//	//   wait(vif.ubus_state == 0);
+//		    @(posedge vif.ubus_clock);
+//		    tr.data[i] = vif.ubus_data;
+//		end
+//	    end
 	    `uvm_info("SLV_MON", $sformatf("publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)
 	    request_aport.write(tr);
 	    item_collected_port.write(tr);

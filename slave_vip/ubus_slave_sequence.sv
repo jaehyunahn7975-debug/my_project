@@ -37,7 +37,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 			rsp.data[i] = m_mem[req.addr + i];
 	        end
 	    end
-	    rsp.print();
+	    `uvm_info("SLV_SEQ", $sformatf("\n",rsp.print()), UVM_MEDIUM)
 	    finish_item(rsp);
 	    `uvm_info("SLV_SEQ", "SEQUENCE FINSIH ITEM", UVM_MEDIUM)
 	end
