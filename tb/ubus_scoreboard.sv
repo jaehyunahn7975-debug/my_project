@@ -59,7 +59,7 @@ class ubus_scoreboard extends uvm_scoreboard;
 		mem_expected[a] = tr.data[i] ;
 		end
 	    end
-    end
+	end
     endfunction
     
     function void report_phase(uvm_phase phase);
