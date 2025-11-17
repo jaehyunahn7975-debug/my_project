@@ -31,6 +31,7 @@ class ubus_env extends uvm_env;
 	virtual_sequencer.master_sequencer = master_env.master_agent.sequencer;
 	virtual_sequencer.slave_sequencer = slave_env.slave_agent.sequencer;
 	slave_env.slave_agent.monitor.item_collected_port.connect(cov.analysis_export);
+	master_env.master_agent.monitor.item_collected_port.connect(cov.analysis_export);
     endfunction
 
 endclass
