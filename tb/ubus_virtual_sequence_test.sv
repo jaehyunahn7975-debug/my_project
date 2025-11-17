@@ -4,6 +4,7 @@ class ubus_virtual_sequence_test extends uvm_test;
     //Create Environment//
     ubus_env env;
     ubus_virtual_sequence   virtual_sequence;
+    ubus_slave_sequence s_slave_seq;
     //Constructor
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -12,8 +13,13 @@ class ubus_virtual_sequence_test extends uvm_test;
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
 	env = ubus_env::type_id::create("env", this);
+
 	virtual_sequence = ubus_virtual_sequence::type_id::create("virtual_sequence");
 //	uvm_config_db#(uvm_object_wrapper)::set(this, "env.master_env.master_agent.sequencer.run_phase", "default_sequence", ubus_master_read_word_seq::type_id::get());
+//
+	s_slave_seq = ubus_slave_sequence::type_id::create("s_slave_seq");
+	virtual_sequence.s_slave_seq = s_slave_seq;
+	uvm_config_db#(ubus_slave_sequence)::set(this, "env.scoreboard", "slv_seq_handle", virtual_sequence.s_slave_seq);
     endfunction
     
     //presimulation Configuration
