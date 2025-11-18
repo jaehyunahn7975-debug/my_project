@@ -7,7 +7,10 @@ module ubus_tb_top;
     import ubus_test_pkg::*;
     
     ubus_if vif();
-    int num_transactions = 10;
+    int num_write_trans;
+    int num_read_trans;
+    int num_inc_write_trans;
+    int num_inc_read_trans;
     initial vif.ubus_clock = 0;
     always #5 vif.ubus_clock = ~vif.ubus_clock;
     
@@ -15,10 +18,23 @@ module ubus_tb_top;
     initial begin
 	$fsdbDumpfile("test.fsdb");
 	$fsdbDumpvars(0,ubus_tb_top);
-	$value$plusargs("COUNT=%d", num_transactions);
-	$display("[TB_TOP] Plusarg COUNT = %d", num_transactions);
+	if ($value$plusargs("WRITE_COUNT=%d", num_write_trans)) begin
+	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_WRITE_TRANSACTION : %d",num_write_trans), UVM_LOW)
+	    uvm_config_db#(int)::set(null, "*", "num_write_trans", num_write_trans);
+	end
+	if ($value$plusargs("READ_COUNT=%d", num_read_trans)) begin
+	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_INC_READ_TRANSACTION : %d",num_read_trans), UVM_LOW)
+	    uvm_config_db#(int)::set(null, "*", "num_read_trans", num_read_trans);
+	end
+	if ($value$plusargs("INC_WRITE_COUNT=%d", num_inc_write_trans)) begin
+	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_INC_WRITE_TRANSACTION : %d",num_inc_write_trans), UVM_LOW)
+	    uvm_config_db#(int)::set(null, "*", "num_inc_write_trans", num_inc_write_trans);
+	end
+	if ($value$plusargs("INC_READ_COUNT=%d", num_inc_read_trans)) begin
+	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_INC_READ_TRANSACTION : %d",num_inc_read_trans), UVM_LOW)
+	    uvm_config_db#(int)::set(null, "*", "num_inc_read_trans", num_inc_read_trans);
+	end
 	uvm_config_db#(virtual ubus_if)::set(null, "*", "vif", vif);
-	uvm_config_db#(int)::set(null, "*", "num_transactions", num_transactions);
 	run_test();
     end
 

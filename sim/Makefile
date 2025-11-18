@@ -1,6 +1,6 @@
 # Makefile for UVM
 
-test = ubus_slave_test
+test = ubus_virtual_sequence_test
 program_path = ../tb
 PROGRAM_TOP = ${program_path}/ubus_tb_top.sv
 #package_path = ./packages
@@ -8,7 +8,7 @@ package_path = ../tb
 PACKAGES = ${package_path}/ubus_agent_pkg.sv ${package_path}/ubus_env_pkg.sv ${package_path}/ubus_test_pkg.sv 
 TEST_TOP = ${PACKAGES} ${PROGRAM_TOP}
 log = simv.log
-verbosity = UVM_HIGH
+verbosity = UVM_MEDIUM
 uvm_ver = uvm-1.2
 seed = 1
 defines =
@@ -20,10 +20,27 @@ rtl_path = ../tb
 DUT = $(rtl_path)/ubus_if.sv
 # Set default 64bit!
 CES64 = TRUE
-COUNT ?= 10
+WRITE_COUNT =
+READ_COUNT =
+INC_WRITE_COUNT =
+INC_READ_COUNT =
 
 compile_switches = -sverilog -q -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
-runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option} +COUNT=${COUNT}
+runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option} 
+
+ifdef WRITE_COUNT
+	runtime_switches += +WRITE_COUNT=${WRITE_COUNT}
+endif
+ifdef READ_COUNT
+	runtime_switches += +READ_COUNT=${READ_COUNT}
+endif
+ifdef INC_WRITE_COUNT
+	runtime_switches += +INC_WRITE_COUNT=${INC_WRITE_COUNT}
+endif
+ifdef INC_READ_COUNT
+	runtime_switches += +INC_READ_COUNT=${INC_READ_COUNT}
+endif
+
 
 all: clean simv run
 

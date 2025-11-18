@@ -8,9 +8,6 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 
     function new(string name = "ubus_master_read_word_seq");
 	super.new(name);
-	if (!uvm_config_db#(int)::get(m_sequencer, "", "num_transactions", num_transactions)) begin
-            `uvm_fatal("NO_CONFIG", "Failed to get num_transactions from config_db")
-	end
 	
 	set_automatic_phase_objection(1);
     endfunction
@@ -18,7 +15,6 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
     virtual task body();
 	req	    = ubus_transfer::type_id::create("req");
 	rsp	    = ubus_transfer::type_id::create("rsp");
-//	repeat (num_transactions) begin
 	    start_item(req);
 	    req.randomize() with {
 		req.addr    == local::addr;

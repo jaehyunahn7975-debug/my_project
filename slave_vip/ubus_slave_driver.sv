@@ -15,11 +15,22 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
     endfunction
     
     task run_phase(uvm_phase phase);
+	rsp = ubus_transfer::type_id::create("rsp");
 	forever begin
-	    seq_item_port.get_next_item(rsp);
-	    if (rsp.read)   drive_read_response(rsp);
-	    else if (rsp.write) drive_write_response(rsp);
-	    seq_item_port.item_done();
+	    wait(vif.ubus_read == 1 || vif.ubus_write == 1);
+	    if (vif.ubus_read) begin
+		seq_item_port.get_next_item(rsp);
+		drive_read_response(rsp);
+		seq_item_port.item_done();
+	    end
+	    else if (vif.ubus_write) begin
+		@(posedge vif.ubus_clock);
+		rsp.addr    = vif.ubus_addr;
+		rsp.size    = 2**vif.ubus_size;
+		drive_write_response(rsp);
+		seq_item_port.get_next_item(rsp);
+		seq_item_port.item_done();
+	    end
 	end   
 	`uvm_info("SLV_DRV", "RUN Phase Check", UVM_MEDIUM)
     endtask: run_phase

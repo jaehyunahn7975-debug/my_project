@@ -2,9 +2,9 @@ class ubus_virtual_sequence_test extends uvm_test;
     //UVM Factory//
     `uvm_component_utils(ubus_virtual_sequence_test)
     //Create Environment//
-    ubus_env env;
+    ubus_env		    env;
     ubus_virtual_sequence   virtual_sequence;
-    ubus_slave_sequence s_slave_seq;
+    ubus_slave_sequence	    s_slave_seq;
     //Constructor
     function new(string name, uvm_component parent);
         super.new(name, parent);

@@ -3,26 +3,23 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	
     rand bit [15:0]	addr;
     rand bit [7:0]	data[4];
-    int num_transactions; 
     
     ubus_transfer	req;
 
     function new(string name = "ubus_master_write_word_seq");
     	super.new(name);
-	if (!uvm_config_db#(int)::get(m_sequencer, "", "num_transactions", num_transactions)) begin
-            `uvm_fatal("NO_CONFIG", "Failed to get num_transactions from config_db")
-        end
 	set_automatic_phase_objection(1);
     endfunction
     
     virtual task body();
 	req = ubus_transfer::type_id::create("req");
-//	repeat (num_transactions) begin
 	    start_item(req);
-	    req.randomize();
-	    req.write	= 1;
-	    req.read	= 0;
-	    req.error   = 0;
+	    req.randomize() with {
+	        req.addr    == local::addr;
+	        req.write   == 1;
+	        req.read    == 0;
+	        req.error   == 0;
+	    };
 	    req.print();
 	    finish_item(req);
 	    get_response(rsp);

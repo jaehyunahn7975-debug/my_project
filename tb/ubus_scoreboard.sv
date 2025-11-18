@@ -40,7 +40,7 @@ class ubus_scoreboard extends uvm_scoreboard;
 		int unsigned a = tr.addr + i;
 		if(slv_seq.m_mem.exists(a)) begin
 			assert(slv_seq.m_mem[a] == tr.data[i]) begin
-		   `uvm_info("SCOREBOARD_MATCH", $sformatf("READ OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW);  
+		   `uvm_info("SCOREBOARD", $sformatf("READ OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW);  
 		    end
 		    else `uvm_error("SCOREBOARD",$sformatf("READ mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
 		end 
