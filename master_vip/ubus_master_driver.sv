@@ -4,7 +4,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
     `uvm_component_utils(ubus_master_driver)
 
     //--create envirionment--/
-    virtual ubus_if	vif;
+    virtual ubus_if.mst_mp	vif;
 
     //----constructor---//
     function new(string name, uvm_component parent);
@@ -13,7 +13,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
-	if(!uvm_config_db#(virtual ubus_if)::get(this, "", "vif", vif)) begin
+	if(!uvm_config_db#(virtual ubus_if.mst_mp)::get(this, "", "vif", vif)) begin
 		`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
 	end
     endfunction
@@ -41,7 +41,11 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	//address phase//
 	@(posedge vif.ubus_clock);
 	vif.ubus_addr	<= tr.addr;
-	vif.ubus_size	<= (tr.size == 1) ? 2'b00: (tr.size == 2) ? 2'b01 : (tr.size == 4) ? 2'b10 : (tr.size == 8) ? 2'b11 : 2'b00;
+	vif.ubus_size	<= (tr.size == 1) ? 2'b00
+			 : (tr.size == 2) ? 2'b01
+			 : (tr.size == 4) ? 2'b10
+			 : (tr.size == 8) ? 2'b11
+			 : 2'b00;
 	vif.ubus_write	<= tr.write;
 	vif.ubus_read	<= tr.read;
 	`uvm_info("MST_DRV", "DRIVER DRIVE REQUEST", UVM_MEDIUM)
@@ -65,7 +69,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 		vif.ubus_read	<= 0;
 		vif.ubus_addr	<= 'z;
 		vif.ubus_size	<= 'z;
-		vif.ubus_bip    <= (i == tr.size-1)? 0 : 1;
+		vif.ubus_bip    <= (i == tr.size-1) ? 0 : 1;
 		#1step;
 		tr.data[i]	= vif.ubus_data;
 		`uvm_info("MST_DRV", "DRIVER GET READ DATA", UVM_MEDIUM)

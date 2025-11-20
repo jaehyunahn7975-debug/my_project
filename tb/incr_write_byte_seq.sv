@@ -10,7 +10,6 @@ class incr_write_byte_seq extends ubus_base_sequence;
     rand bit [15:0]	start_address;
     rand int unsigned	count;
     constraint	count_ct    {count > 0; count < 20;}
-//  constraint	count_ct    {count == 1;}
 
     virtual task body();
 	`uvm_info(get_type_name(), $sformatf("%s starting with count = %0d", get_sequence_path(), count), UVM_MEDIUM)

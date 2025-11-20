@@ -28,6 +28,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 	        if (req.write) begin
 		    `uvm_info("SLV_SEQ", "SEQUENCE WRITE DATA BRING", UVM_MEDIUM)
 		    m_mem[req.addr + i] = req.data[i];
+`uvm_info("SEQ_DEBUG", $sformatf("I am Sequence ID [%0d]. Wrote data to Mem.", get_inst_id()), UVM_NONE)
 	        end
 	        if (req.read) begin
 	    	`uvm_info("SLV_SEQ", "SEQUENCE READ DATA BRING", UVM_MEDIUM)
@@ -37,7 +38,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 			rsp.data[i] = m_mem[req.addr + i];
 	        end
 	    end
-	    `uvm_info("SLV_SEQ", $sformatf("\n",rsp.print()), UVM_MEDIUM)
+	    `uvm_info("SLV_SEQ", $sformatf("\n%s",rsp.sprint()), UVM_MEDIUM)
 	    finish_item(rsp);
 	    `uvm_info("SLV_SEQ", "SEQUENCE FINSIH ITEM", UVM_MEDIUM)
 	end
