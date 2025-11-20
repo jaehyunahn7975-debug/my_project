@@ -1,0 +1,32 @@
+<session version="1.1" release="V-2023.12-SP2-8" timestp="2025-11-20 07:36:55 GMT">
+  <info>
+    <attr name="datetime" value="Thu Nov 20 16:37:01 2025
+"/>
+    <attr name="command" value="urg -dir simv.vdb -format text"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Group" value="8.33333%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="router_stimulus_pkg::ral_reg_R_ARRAY::cg_bits">
+      <metric name="Group" value="0%" />
+    </scope>
+    <scope type="group" name="router_stimulus_pkg::ral_reg_HOST_ID::cg_bits">
+      <metric name="Group" value="0%" />
+    </scope>
+    <scope type="group" name="router_stimulus_pkg::ral_reg_LOCK::cg_bits">
+      <metric name="Group" value="25%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+  </scope>
+  </old_coverage>
+</session>

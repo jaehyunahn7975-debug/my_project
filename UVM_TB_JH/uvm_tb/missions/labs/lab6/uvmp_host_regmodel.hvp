@@ -1,0 +1,818 @@
+plan reg_HOST_ID;
+    attribute string path = "";
+
+    feature REV_ID_bits;
+        measure Group fcov;
+            source = "group instance:**::ral_reg_HOST_ID::cg_bits.${path}_bits.REV_ID";
+        endmeasure
+    endfeature
+    feature CHIP_ID_bits;
+        measure Group fcov;
+            source = "group instance:**::ral_reg_HOST_ID::cg_bits.${path}_bits.CHIP_ID";
+        endmeasure
+    endfeature
+endplan
+
+
+plan reg_LOCK;
+    attribute string path = "";
+
+    feature LOCK_bits;
+        measure Group fcov;
+            source = "group instance:**::ral_reg_LOCK::cg_bits.${path}_bits.LOCK";
+        endmeasure
+    endfeature
+endplan
+
+
+plan reg_R_ARRAY;
+    attribute string path = "";
+
+    feature H_REG_bits;
+        measure Group fcov;
+            source = "group instance:**::ral_reg_R_ARRAY::cg_bits.${path}_bits.H_REG";
+        endmeasure
+    endfeature
+endplan
+
+
+plan block_host_regmodel;
+    attribute string path = "";
+
+    feature reg_HOST_ID;
+        subplan reg_HOST_ID #(path="HOST_ID");
+    endfeature
+    feature reg_LOCK;
+        subplan reg_LOCK #(path="LOCK");
+    endfeature
+    feature reg_R_ARRAY0;
+        subplan reg_R_ARRAY #(path="R_ARRAY[0]");
+    endfeature
+    feature reg_R_ARRAY1;
+        subplan reg_R_ARRAY #(path="R_ARRAY[1]");
+    endfeature
+    feature reg_R_ARRAY2;
+        subplan reg_R_ARRAY #(path="R_ARRAY[2]");
+    endfeature
+    feature reg_R_ARRAY3;
+        subplan reg_R_ARRAY #(path="R_ARRAY[3]");
+    endfeature
+    feature reg_R_ARRAY4;
+        subplan reg_R_ARRAY #(path="R_ARRAY[4]");
+    endfeature
+    feature reg_R_ARRAY5;
+        subplan reg_R_ARRAY #(path="R_ARRAY[5]");
+    endfeature
+    feature reg_R_ARRAY6;
+        subplan reg_R_ARRAY #(path="R_ARRAY[6]");
+    endfeature
+    feature reg_R_ARRAY7;
+        subplan reg_R_ARRAY #(path="R_ARRAY[7]");
+    endfeature
+    feature reg_R_ARRAY8;
+        subplan reg_R_ARRAY #(path="R_ARRAY[8]");
+    endfeature
+    feature reg_R_ARRAY9;
+        subplan reg_R_ARRAY #(path="R_ARRAY[9]");
+    endfeature
+    feature reg_R_ARRAY10;
+        subplan reg_R_ARRAY #(path="R_ARRAY[10]");
+    endfeature
+    feature reg_R_ARRAY11;
+        subplan reg_R_ARRAY #(path="R_ARRAY[11]");
+    endfeature
+    feature reg_R_ARRAY12;
+        subplan reg_R_ARRAY #(path="R_ARRAY[12]");
+    endfeature
+    feature reg_R_ARRAY13;
+        subplan reg_R_ARRAY #(path="R_ARRAY[13]");
+    endfeature
+    feature reg_R_ARRAY14;
+        subplan reg_R_ARRAY #(path="R_ARRAY[14]");
+    endfeature
+    feature reg_R_ARRAY15;
+        subplan reg_R_ARRAY #(path="R_ARRAY[15]");
+    endfeature
+    feature reg_R_ARRAY16;
+        subplan reg_R_ARRAY #(path="R_ARRAY[16]");
+    endfeature
+    feature reg_R_ARRAY17;
+        subplan reg_R_ARRAY #(path="R_ARRAY[17]");
+    endfeature
+    feature reg_R_ARRAY18;
+        subplan reg_R_ARRAY #(path="R_ARRAY[18]");
+    endfeature
+    feature reg_R_ARRAY19;
+        subplan reg_R_ARRAY #(path="R_ARRAY[19]");
+    endfeature
+    feature reg_R_ARRAY20;
+        subplan reg_R_ARRAY #(path="R_ARRAY[20]");
+    endfeature
+    feature reg_R_ARRAY21;
+        subplan reg_R_ARRAY #(path="R_ARRAY[21]");
+    endfeature
+    feature reg_R_ARRAY22;
+        subplan reg_R_ARRAY #(path="R_ARRAY[22]");
+    endfeature
+    feature reg_R_ARRAY23;
+        subplan reg_R_ARRAY #(path="R_ARRAY[23]");
+    endfeature
+    feature reg_R_ARRAY24;
+        subplan reg_R_ARRAY #(path="R_ARRAY[24]");
+    endfeature
+    feature reg_R_ARRAY25;
+        subplan reg_R_ARRAY #(path="R_ARRAY[25]");
+    endfeature
+    feature reg_R_ARRAY26;
+        subplan reg_R_ARRAY #(path="R_ARRAY[26]");
+    endfeature
+    feature reg_R_ARRAY27;
+        subplan reg_R_ARRAY #(path="R_ARRAY[27]");
+    endfeature
+    feature reg_R_ARRAY28;
+        subplan reg_R_ARRAY #(path="R_ARRAY[28]");
+    endfeature
+    feature reg_R_ARRAY29;
+        subplan reg_R_ARRAY #(path="R_ARRAY[29]");
+    endfeature
+    feature reg_R_ARRAY30;
+        subplan reg_R_ARRAY #(path="R_ARRAY[30]");
+    endfeature
+    feature reg_R_ARRAY31;
+        subplan reg_R_ARRAY #(path="R_ARRAY[31]");
+    endfeature
+    feature reg_R_ARRAY32;
+        subplan reg_R_ARRAY #(path="R_ARRAY[32]");
+    endfeature
+    feature reg_R_ARRAY33;
+        subplan reg_R_ARRAY #(path="R_ARRAY[33]");
+    endfeature
+    feature reg_R_ARRAY34;
+        subplan reg_R_ARRAY #(path="R_ARRAY[34]");
+    endfeature
+    feature reg_R_ARRAY35;
+        subplan reg_R_ARRAY #(path="R_ARRAY[35]");
+    endfeature
+    feature reg_R_ARRAY36;
+        subplan reg_R_ARRAY #(path="R_ARRAY[36]");
+    endfeature
+    feature reg_R_ARRAY37;
+        subplan reg_R_ARRAY #(path="R_ARRAY[37]");
+    endfeature
+    feature reg_R_ARRAY38;
+        subplan reg_R_ARRAY #(path="R_ARRAY[38]");
+    endfeature
+    feature reg_R_ARRAY39;
+        subplan reg_R_ARRAY #(path="R_ARRAY[39]");
+    endfeature
+    feature reg_R_ARRAY40;
+        subplan reg_R_ARRAY #(path="R_ARRAY[40]");
+    endfeature
+    feature reg_R_ARRAY41;
+        subplan reg_R_ARRAY #(path="R_ARRAY[41]");
+    endfeature
+    feature reg_R_ARRAY42;
+        subplan reg_R_ARRAY #(path="R_ARRAY[42]");
+    endfeature
+    feature reg_R_ARRAY43;
+        subplan reg_R_ARRAY #(path="R_ARRAY[43]");
+    endfeature
+    feature reg_R_ARRAY44;
+        subplan reg_R_ARRAY #(path="R_ARRAY[44]");
+    endfeature
+    feature reg_R_ARRAY45;
+        subplan reg_R_ARRAY #(path="R_ARRAY[45]");
+    endfeature
+    feature reg_R_ARRAY46;
+        subplan reg_R_ARRAY #(path="R_ARRAY[46]");
+    endfeature
+    feature reg_R_ARRAY47;
+        subplan reg_R_ARRAY #(path="R_ARRAY[47]");
+    endfeature
+    feature reg_R_ARRAY48;
+        subplan reg_R_ARRAY #(path="R_ARRAY[48]");
+    endfeature
+    feature reg_R_ARRAY49;
+        subplan reg_R_ARRAY #(path="R_ARRAY[49]");
+    endfeature
+    feature reg_R_ARRAY50;
+        subplan reg_R_ARRAY #(path="R_ARRAY[50]");
+    endfeature
+    feature reg_R_ARRAY51;
+        subplan reg_R_ARRAY #(path="R_ARRAY[51]");
+    endfeature
+    feature reg_R_ARRAY52;
+        subplan reg_R_ARRAY #(path="R_ARRAY[52]");
+    endfeature
+    feature reg_R_ARRAY53;
+        subplan reg_R_ARRAY #(path="R_ARRAY[53]");
+    endfeature
+    feature reg_R_ARRAY54;
+        subplan reg_R_ARRAY #(path="R_ARRAY[54]");
+    endfeature
+    feature reg_R_ARRAY55;
+        subplan reg_R_ARRAY #(path="R_ARRAY[55]");
+    endfeature
+    feature reg_R_ARRAY56;
+        subplan reg_R_ARRAY #(path="R_ARRAY[56]");
+    endfeature
+    feature reg_R_ARRAY57;
+        subplan reg_R_ARRAY #(path="R_ARRAY[57]");
+    endfeature
+    feature reg_R_ARRAY58;
+        subplan reg_R_ARRAY #(path="R_ARRAY[58]");
+    endfeature
+    feature reg_R_ARRAY59;
+        subplan reg_R_ARRAY #(path="R_ARRAY[59]");
+    endfeature
+    feature reg_R_ARRAY60;
+        subplan reg_R_ARRAY #(path="R_ARRAY[60]");
+    endfeature
+    feature reg_R_ARRAY61;
+        subplan reg_R_ARRAY #(path="R_ARRAY[61]");
+    endfeature
+    feature reg_R_ARRAY62;
+        subplan reg_R_ARRAY #(path="R_ARRAY[62]");
+    endfeature
+    feature reg_R_ARRAY63;
+        subplan reg_R_ARRAY #(path="R_ARRAY[63]");
+    endfeature
+    feature reg_R_ARRAY64;
+        subplan reg_R_ARRAY #(path="R_ARRAY[64]");
+    endfeature
+    feature reg_R_ARRAY65;
+        subplan reg_R_ARRAY #(path="R_ARRAY[65]");
+    endfeature
+    feature reg_R_ARRAY66;
+        subplan reg_R_ARRAY #(path="R_ARRAY[66]");
+    endfeature
+    feature reg_R_ARRAY67;
+        subplan reg_R_ARRAY #(path="R_ARRAY[67]");
+    endfeature
+    feature reg_R_ARRAY68;
+        subplan reg_R_ARRAY #(path="R_ARRAY[68]");
+    endfeature
+    feature reg_R_ARRAY69;
+        subplan reg_R_ARRAY #(path="R_ARRAY[69]");
+    endfeature
+    feature reg_R_ARRAY70;
+        subplan reg_R_ARRAY #(path="R_ARRAY[70]");
+    endfeature
+    feature reg_R_ARRAY71;
+        subplan reg_R_ARRAY #(path="R_ARRAY[71]");
+    endfeature
+    feature reg_R_ARRAY72;
+        subplan reg_R_ARRAY #(path="R_ARRAY[72]");
+    endfeature
+    feature reg_R_ARRAY73;
+        subplan reg_R_ARRAY #(path="R_ARRAY[73]");
+    endfeature
+    feature reg_R_ARRAY74;
+        subplan reg_R_ARRAY #(path="R_ARRAY[74]");
+    endfeature
+    feature reg_R_ARRAY75;
+        subplan reg_R_ARRAY #(path="R_ARRAY[75]");
+    endfeature
+    feature reg_R_ARRAY76;
+        subplan reg_R_ARRAY #(path="R_ARRAY[76]");
+    endfeature
+    feature reg_R_ARRAY77;
+        subplan reg_R_ARRAY #(path="R_ARRAY[77]");
+    endfeature
+    feature reg_R_ARRAY78;
+        subplan reg_R_ARRAY #(path="R_ARRAY[78]");
+    endfeature
+    feature reg_R_ARRAY79;
+        subplan reg_R_ARRAY #(path="R_ARRAY[79]");
+    endfeature
+    feature reg_R_ARRAY80;
+        subplan reg_R_ARRAY #(path="R_ARRAY[80]");
+    endfeature
+    feature reg_R_ARRAY81;
+        subplan reg_R_ARRAY #(path="R_ARRAY[81]");
+    endfeature
+    feature reg_R_ARRAY82;
+        subplan reg_R_ARRAY #(path="R_ARRAY[82]");
+    endfeature
+    feature reg_R_ARRAY83;
+        subplan reg_R_ARRAY #(path="R_ARRAY[83]");
+    endfeature
+    feature reg_R_ARRAY84;
+        subplan reg_R_ARRAY #(path="R_ARRAY[84]");
+    endfeature
+    feature reg_R_ARRAY85;
+        subplan reg_R_ARRAY #(path="R_ARRAY[85]");
+    endfeature
+    feature reg_R_ARRAY86;
+        subplan reg_R_ARRAY #(path="R_ARRAY[86]");
+    endfeature
+    feature reg_R_ARRAY87;
+        subplan reg_R_ARRAY #(path="R_ARRAY[87]");
+    endfeature
+    feature reg_R_ARRAY88;
+        subplan reg_R_ARRAY #(path="R_ARRAY[88]");
+    endfeature
+    feature reg_R_ARRAY89;
+        subplan reg_R_ARRAY #(path="R_ARRAY[89]");
+    endfeature
+    feature reg_R_ARRAY90;
+        subplan reg_R_ARRAY #(path="R_ARRAY[90]");
+    endfeature
+    feature reg_R_ARRAY91;
+        subplan reg_R_ARRAY #(path="R_ARRAY[91]");
+    endfeature
+    feature reg_R_ARRAY92;
+        subplan reg_R_ARRAY #(path="R_ARRAY[92]");
+    endfeature
+    feature reg_R_ARRAY93;
+        subplan reg_R_ARRAY #(path="R_ARRAY[93]");
+    endfeature
+    feature reg_R_ARRAY94;
+        subplan reg_R_ARRAY #(path="R_ARRAY[94]");
+    endfeature
+    feature reg_R_ARRAY95;
+        subplan reg_R_ARRAY #(path="R_ARRAY[95]");
+    endfeature
+    feature reg_R_ARRAY96;
+        subplan reg_R_ARRAY #(path="R_ARRAY[96]");
+    endfeature
+    feature reg_R_ARRAY97;
+        subplan reg_R_ARRAY #(path="R_ARRAY[97]");
+    endfeature
+    feature reg_R_ARRAY98;
+        subplan reg_R_ARRAY #(path="R_ARRAY[98]");
+    endfeature
+    feature reg_R_ARRAY99;
+        subplan reg_R_ARRAY #(path="R_ARRAY[99]");
+    endfeature
+    feature reg_R_ARRAY100;
+        subplan reg_R_ARRAY #(path="R_ARRAY[100]");
+    endfeature
+    feature reg_R_ARRAY101;
+        subplan reg_R_ARRAY #(path="R_ARRAY[101]");
+    endfeature
+    feature reg_R_ARRAY102;
+        subplan reg_R_ARRAY #(path="R_ARRAY[102]");
+    endfeature
+    feature reg_R_ARRAY103;
+        subplan reg_R_ARRAY #(path="R_ARRAY[103]");
+    endfeature
+    feature reg_R_ARRAY104;
+        subplan reg_R_ARRAY #(path="R_ARRAY[104]");
+    endfeature
+    feature reg_R_ARRAY105;
+        subplan reg_R_ARRAY #(path="R_ARRAY[105]");
+    endfeature
+    feature reg_R_ARRAY106;
+        subplan reg_R_ARRAY #(path="R_ARRAY[106]");
+    endfeature
+    feature reg_R_ARRAY107;
+        subplan reg_R_ARRAY #(path="R_ARRAY[107]");
+    endfeature
+    feature reg_R_ARRAY108;
+        subplan reg_R_ARRAY #(path="R_ARRAY[108]");
+    endfeature
+    feature reg_R_ARRAY109;
+        subplan reg_R_ARRAY #(path="R_ARRAY[109]");
+    endfeature
+    feature reg_R_ARRAY110;
+        subplan reg_R_ARRAY #(path="R_ARRAY[110]");
+    endfeature
+    feature reg_R_ARRAY111;
+        subplan reg_R_ARRAY #(path="R_ARRAY[111]");
+    endfeature
+    feature reg_R_ARRAY112;
+        subplan reg_R_ARRAY #(path="R_ARRAY[112]");
+    endfeature
+    feature reg_R_ARRAY113;
+        subplan reg_R_ARRAY #(path="R_ARRAY[113]");
+    endfeature
+    feature reg_R_ARRAY114;
+        subplan reg_R_ARRAY #(path="R_ARRAY[114]");
+    endfeature
+    feature reg_R_ARRAY115;
+        subplan reg_R_ARRAY #(path="R_ARRAY[115]");
+    endfeature
+    feature reg_R_ARRAY116;
+        subplan reg_R_ARRAY #(path="R_ARRAY[116]");
+    endfeature
+    feature reg_R_ARRAY117;
+        subplan reg_R_ARRAY #(path="R_ARRAY[117]");
+    endfeature
+    feature reg_R_ARRAY118;
+        subplan reg_R_ARRAY #(path="R_ARRAY[118]");
+    endfeature
+    feature reg_R_ARRAY119;
+        subplan reg_R_ARRAY #(path="R_ARRAY[119]");
+    endfeature
+    feature reg_R_ARRAY120;
+        subplan reg_R_ARRAY #(path="R_ARRAY[120]");
+    endfeature
+    feature reg_R_ARRAY121;
+        subplan reg_R_ARRAY #(path="R_ARRAY[121]");
+    endfeature
+    feature reg_R_ARRAY122;
+        subplan reg_R_ARRAY #(path="R_ARRAY[122]");
+    endfeature
+    feature reg_R_ARRAY123;
+        subplan reg_R_ARRAY #(path="R_ARRAY[123]");
+    endfeature
+    feature reg_R_ARRAY124;
+        subplan reg_R_ARRAY #(path="R_ARRAY[124]");
+    endfeature
+    feature reg_R_ARRAY125;
+        subplan reg_R_ARRAY #(path="R_ARRAY[125]");
+    endfeature
+    feature reg_R_ARRAY126;
+        subplan reg_R_ARRAY #(path="R_ARRAY[126]");
+    endfeature
+    feature reg_R_ARRAY127;
+        subplan reg_R_ARRAY #(path="R_ARRAY[127]");
+    endfeature
+    feature reg_R_ARRAY128;
+        subplan reg_R_ARRAY #(path="R_ARRAY[128]");
+    endfeature
+    feature reg_R_ARRAY129;
+        subplan reg_R_ARRAY #(path="R_ARRAY[129]");
+    endfeature
+    feature reg_R_ARRAY130;
+        subplan reg_R_ARRAY #(path="R_ARRAY[130]");
+    endfeature
+    feature reg_R_ARRAY131;
+        subplan reg_R_ARRAY #(path="R_ARRAY[131]");
+    endfeature
+    feature reg_R_ARRAY132;
+        subplan reg_R_ARRAY #(path="R_ARRAY[132]");
+    endfeature
+    feature reg_R_ARRAY133;
+        subplan reg_R_ARRAY #(path="R_ARRAY[133]");
+    endfeature
+    feature reg_R_ARRAY134;
+        subplan reg_R_ARRAY #(path="R_ARRAY[134]");
+    endfeature
+    feature reg_R_ARRAY135;
+        subplan reg_R_ARRAY #(path="R_ARRAY[135]");
+    endfeature
+    feature reg_R_ARRAY136;
+        subplan reg_R_ARRAY #(path="R_ARRAY[136]");
+    endfeature
+    feature reg_R_ARRAY137;
+        subplan reg_R_ARRAY #(path="R_ARRAY[137]");
+    endfeature
+    feature reg_R_ARRAY138;
+        subplan reg_R_ARRAY #(path="R_ARRAY[138]");
+    endfeature
+    feature reg_R_ARRAY139;
+        subplan reg_R_ARRAY #(path="R_ARRAY[139]");
+    endfeature
+    feature reg_R_ARRAY140;
+        subplan reg_R_ARRAY #(path="R_ARRAY[140]");
+    endfeature
+    feature reg_R_ARRAY141;
+        subplan reg_R_ARRAY #(path="R_ARRAY[141]");
+    endfeature
+    feature reg_R_ARRAY142;
+        subplan reg_R_ARRAY #(path="R_ARRAY[142]");
+    endfeature
+    feature reg_R_ARRAY143;
+        subplan reg_R_ARRAY #(path="R_ARRAY[143]");
+    endfeature
+    feature reg_R_ARRAY144;
+        subplan reg_R_ARRAY #(path="R_ARRAY[144]");
+    endfeature
+    feature reg_R_ARRAY145;
+        subplan reg_R_ARRAY #(path="R_ARRAY[145]");
+    endfeature
+    feature reg_R_ARRAY146;
+        subplan reg_R_ARRAY #(path="R_ARRAY[146]");
+    endfeature
+    feature reg_R_ARRAY147;
+        subplan reg_R_ARRAY #(path="R_ARRAY[147]");
+    endfeature
+    feature reg_R_ARRAY148;
+        subplan reg_R_ARRAY #(path="R_ARRAY[148]");
+    endfeature
+    feature reg_R_ARRAY149;
+        subplan reg_R_ARRAY #(path="R_ARRAY[149]");
+    endfeature
+    feature reg_R_ARRAY150;
+        subplan reg_R_ARRAY #(path="R_ARRAY[150]");
+    endfeature
+    feature reg_R_ARRAY151;
+        subplan reg_R_ARRAY #(path="R_ARRAY[151]");
+    endfeature
+    feature reg_R_ARRAY152;
+        subplan reg_R_ARRAY #(path="R_ARRAY[152]");
+    endfeature
+    feature reg_R_ARRAY153;
+        subplan reg_R_ARRAY #(path="R_ARRAY[153]");
+    endfeature
+    feature reg_R_ARRAY154;
+        subplan reg_R_ARRAY #(path="R_ARRAY[154]");
+    endfeature
+    feature reg_R_ARRAY155;
+        subplan reg_R_ARRAY #(path="R_ARRAY[155]");
+    endfeature
+    feature reg_R_ARRAY156;
+        subplan reg_R_ARRAY #(path="R_ARRAY[156]");
+    endfeature
+    feature reg_R_ARRAY157;
+        subplan reg_R_ARRAY #(path="R_ARRAY[157]");
+    endfeature
+    feature reg_R_ARRAY158;
+        subplan reg_R_ARRAY #(path="R_ARRAY[158]");
+    endfeature
+    feature reg_R_ARRAY159;
+        subplan reg_R_ARRAY #(path="R_ARRAY[159]");
+    endfeature
+    feature reg_R_ARRAY160;
+        subplan reg_R_ARRAY #(path="R_ARRAY[160]");
+    endfeature
+    feature reg_R_ARRAY161;
+        subplan reg_R_ARRAY #(path="R_ARRAY[161]");
+    endfeature
+    feature reg_R_ARRAY162;
+        subplan reg_R_ARRAY #(path="R_ARRAY[162]");
+    endfeature
+    feature reg_R_ARRAY163;
+        subplan reg_R_ARRAY #(path="R_ARRAY[163]");
+    endfeature
+    feature reg_R_ARRAY164;
+        subplan reg_R_ARRAY #(path="R_ARRAY[164]");
+    endfeature
+    feature reg_R_ARRAY165;
+        subplan reg_R_ARRAY #(path="R_ARRAY[165]");
+    endfeature
+    feature reg_R_ARRAY166;
+        subplan reg_R_ARRAY #(path="R_ARRAY[166]");
+    endfeature
+    feature reg_R_ARRAY167;
+        subplan reg_R_ARRAY #(path="R_ARRAY[167]");
+    endfeature
+    feature reg_R_ARRAY168;
+        subplan reg_R_ARRAY #(path="R_ARRAY[168]");
+    endfeature
+    feature reg_R_ARRAY169;
+        subplan reg_R_ARRAY #(path="R_ARRAY[169]");
+    endfeature
+    feature reg_R_ARRAY170;
+        subplan reg_R_ARRAY #(path="R_ARRAY[170]");
+    endfeature
+    feature reg_R_ARRAY171;
+        subplan reg_R_ARRAY #(path="R_ARRAY[171]");
+    endfeature
+    feature reg_R_ARRAY172;
+        subplan reg_R_ARRAY #(path="R_ARRAY[172]");
+    endfeature
+    feature reg_R_ARRAY173;
+        subplan reg_R_ARRAY #(path="R_ARRAY[173]");
+    endfeature
+    feature reg_R_ARRAY174;
+        subplan reg_R_ARRAY #(path="R_ARRAY[174]");
+    endfeature
+    feature reg_R_ARRAY175;
+        subplan reg_R_ARRAY #(path="R_ARRAY[175]");
+    endfeature
+    feature reg_R_ARRAY176;
+        subplan reg_R_ARRAY #(path="R_ARRAY[176]");
+    endfeature
+    feature reg_R_ARRAY177;
+        subplan reg_R_ARRAY #(path="R_ARRAY[177]");
+    endfeature
+    feature reg_R_ARRAY178;
+        subplan reg_R_ARRAY #(path="R_ARRAY[178]");
+    endfeature
+    feature reg_R_ARRAY179;
+        subplan reg_R_ARRAY #(path="R_ARRAY[179]");
+    endfeature
+    feature reg_R_ARRAY180;
+        subplan reg_R_ARRAY #(path="R_ARRAY[180]");
+    endfeature
+    feature reg_R_ARRAY181;
+        subplan reg_R_ARRAY #(path="R_ARRAY[181]");
+    endfeature
+    feature reg_R_ARRAY182;
+        subplan reg_R_ARRAY #(path="R_ARRAY[182]");
+    endfeature
+    feature reg_R_ARRAY183;
+        subplan reg_R_ARRAY #(path="R_ARRAY[183]");
+    endfeature
+    feature reg_R_ARRAY184;
+        subplan reg_R_ARRAY #(path="R_ARRAY[184]");
+    endfeature
+    feature reg_R_ARRAY185;
+        subplan reg_R_ARRAY #(path="R_ARRAY[185]");
+    endfeature
+    feature reg_R_ARRAY186;
+        subplan reg_R_ARRAY #(path="R_ARRAY[186]");
+    endfeature
+    feature reg_R_ARRAY187;
+        subplan reg_R_ARRAY #(path="R_ARRAY[187]");
+    endfeature
+    feature reg_R_ARRAY188;
+        subplan reg_R_ARRAY #(path="R_ARRAY[188]");
+    endfeature
+    feature reg_R_ARRAY189;
+        subplan reg_R_ARRAY #(path="R_ARRAY[189]");
+    endfeature
+    feature reg_R_ARRAY190;
+        subplan reg_R_ARRAY #(path="R_ARRAY[190]");
+    endfeature
+    feature reg_R_ARRAY191;
+        subplan reg_R_ARRAY #(path="R_ARRAY[191]");
+    endfeature
+    feature reg_R_ARRAY192;
+        subplan reg_R_ARRAY #(path="R_ARRAY[192]");
+    endfeature
+    feature reg_R_ARRAY193;
+        subplan reg_R_ARRAY #(path="R_ARRAY[193]");
+    endfeature
+    feature reg_R_ARRAY194;
+        subplan reg_R_ARRAY #(path="R_ARRAY[194]");
+    endfeature
+    feature reg_R_ARRAY195;
+        subplan reg_R_ARRAY #(path="R_ARRAY[195]");
+    endfeature
+    feature reg_R_ARRAY196;
+        subplan reg_R_ARRAY #(path="R_ARRAY[196]");
+    endfeature
+    feature reg_R_ARRAY197;
+        subplan reg_R_ARRAY #(path="R_ARRAY[197]");
+    endfeature
+    feature reg_R_ARRAY198;
+        subplan reg_R_ARRAY #(path="R_ARRAY[198]");
+    endfeature
+    feature reg_R_ARRAY199;
+        subplan reg_R_ARRAY #(path="R_ARRAY[199]");
+    endfeature
+    feature reg_R_ARRAY200;
+        subplan reg_R_ARRAY #(path="R_ARRAY[200]");
+    endfeature
+    feature reg_R_ARRAY201;
+        subplan reg_R_ARRAY #(path="R_ARRAY[201]");
+    endfeature
+    feature reg_R_ARRAY202;
+        subplan reg_R_ARRAY #(path="R_ARRAY[202]");
+    endfeature
+    feature reg_R_ARRAY203;
+        subplan reg_R_ARRAY #(path="R_ARRAY[203]");
+    endfeature
+    feature reg_R_ARRAY204;
+        subplan reg_R_ARRAY #(path="R_ARRAY[204]");
+    endfeature
+    feature reg_R_ARRAY205;
+        subplan reg_R_ARRAY #(path="R_ARRAY[205]");
+    endfeature
+    feature reg_R_ARRAY206;
+        subplan reg_R_ARRAY #(path="R_ARRAY[206]");
+    endfeature
+    feature reg_R_ARRAY207;
+        subplan reg_R_ARRAY #(path="R_ARRAY[207]");
+    endfeature
+    feature reg_R_ARRAY208;
+        subplan reg_R_ARRAY #(path="R_ARRAY[208]");
+    endfeature
+    feature reg_R_ARRAY209;
+        subplan reg_R_ARRAY #(path="R_ARRAY[209]");
+    endfeature
+    feature reg_R_ARRAY210;
+        subplan reg_R_ARRAY #(path="R_ARRAY[210]");
+    endfeature
+    feature reg_R_ARRAY211;
+        subplan reg_R_ARRAY #(path="R_ARRAY[211]");
+    endfeature
+    feature reg_R_ARRAY212;
+        subplan reg_R_ARRAY #(path="R_ARRAY[212]");
+    endfeature
+    feature reg_R_ARRAY213;
+        subplan reg_R_ARRAY #(path="R_ARRAY[213]");
+    endfeature
+    feature reg_R_ARRAY214;
+        subplan reg_R_ARRAY #(path="R_ARRAY[214]");
+    endfeature
+    feature reg_R_ARRAY215;
+        subplan reg_R_ARRAY #(path="R_ARRAY[215]");
+    endfeature
+    feature reg_R_ARRAY216;
+        subplan reg_R_ARRAY #(path="R_ARRAY[216]");
+    endfeature
+    feature reg_R_ARRAY217;
+        subplan reg_R_ARRAY #(path="R_ARRAY[217]");
+    endfeature
+    feature reg_R_ARRAY218;
+        subplan reg_R_ARRAY #(path="R_ARRAY[218]");
+    endfeature
+    feature reg_R_ARRAY219;
+        subplan reg_R_ARRAY #(path="R_ARRAY[219]");
+    endfeature
+    feature reg_R_ARRAY220;
+        subplan reg_R_ARRAY #(path="R_ARRAY[220]");
+    endfeature
+    feature reg_R_ARRAY221;
+        subplan reg_R_ARRAY #(path="R_ARRAY[221]");
+    endfeature
+    feature reg_R_ARRAY222;
+        subplan reg_R_ARRAY #(path="R_ARRAY[222]");
+    endfeature
+    feature reg_R_ARRAY223;
+        subplan reg_R_ARRAY #(path="R_ARRAY[223]");
+    endfeature
+    feature reg_R_ARRAY224;
+        subplan reg_R_ARRAY #(path="R_ARRAY[224]");
+    endfeature
+    feature reg_R_ARRAY225;
+        subplan reg_R_ARRAY #(path="R_ARRAY[225]");
+    endfeature
+    feature reg_R_ARRAY226;
+        subplan reg_R_ARRAY #(path="R_ARRAY[226]");
+    endfeature
+    feature reg_R_ARRAY227;
+        subplan reg_R_ARRAY #(path="R_ARRAY[227]");
+    endfeature
+    feature reg_R_ARRAY228;
+        subplan reg_R_ARRAY #(path="R_ARRAY[228]");
+    endfeature
+    feature reg_R_ARRAY229;
+        subplan reg_R_ARRAY #(path="R_ARRAY[229]");
+    endfeature
+    feature reg_R_ARRAY230;
+        subplan reg_R_ARRAY #(path="R_ARRAY[230]");
+    endfeature
+    feature reg_R_ARRAY231;
+        subplan reg_R_ARRAY #(path="R_ARRAY[231]");
+    endfeature
+    feature reg_R_ARRAY232;
+        subplan reg_R_ARRAY #(path="R_ARRAY[232]");
+    endfeature
+    feature reg_R_ARRAY233;
+        subplan reg_R_ARRAY #(path="R_ARRAY[233]");
+    endfeature
+    feature reg_R_ARRAY234;
+        subplan reg_R_ARRAY #(path="R_ARRAY[234]");
+    endfeature
+    feature reg_R_ARRAY235;
+        subplan reg_R_ARRAY #(path="R_ARRAY[235]");
+    endfeature
+    feature reg_R_ARRAY236;
+        subplan reg_R_ARRAY #(path="R_ARRAY[236]");
+    endfeature
+    feature reg_R_ARRAY237;
+        subplan reg_R_ARRAY #(path="R_ARRAY[237]");
+    endfeature
+    feature reg_R_ARRAY238;
+        subplan reg_R_ARRAY #(path="R_ARRAY[238]");
+    endfeature
+    feature reg_R_ARRAY239;
+        subplan reg_R_ARRAY #(path="R_ARRAY[239]");
+    endfeature
+    feature reg_R_ARRAY240;
+        subplan reg_R_ARRAY #(path="R_ARRAY[240]");
+    endfeature
+    feature reg_R_ARRAY241;
+        subplan reg_R_ARRAY #(path="R_ARRAY[241]");
+    endfeature
+    feature reg_R_ARRAY242;
+        subplan reg_R_ARRAY #(path="R_ARRAY[242]");
+    endfeature
+    feature reg_R_ARRAY243;
+        subplan reg_R_ARRAY #(path="R_ARRAY[243]");
+    endfeature
+    feature reg_R_ARRAY244;
+        subplan reg_R_ARRAY #(path="R_ARRAY[244]");
+    endfeature
+    feature reg_R_ARRAY245;
+        subplan reg_R_ARRAY #(path="R_ARRAY[245]");
+    endfeature
+    feature reg_R_ARRAY246;
+        subplan reg_R_ARRAY #(path="R_ARRAY[246]");
+    endfeature
+    feature reg_R_ARRAY247;
+        subplan reg_R_ARRAY #(path="R_ARRAY[247]");
+    endfeature
+    feature reg_R_ARRAY248;
+        subplan reg_R_ARRAY #(path="R_ARRAY[248]");
+    endfeature
+    feature reg_R_ARRAY249;
+        subplan reg_R_ARRAY #(path="R_ARRAY[249]");
+    endfeature
+    feature reg_R_ARRAY250;
+        subplan reg_R_ARRAY #(path="R_ARRAY[250]");
+    endfeature
+    feature reg_R_ARRAY251;
+        subplan reg_R_ARRAY #(path="R_ARRAY[251]");
+    endfeature
+    feature reg_R_ARRAY252;
+        subplan reg_R_ARRAY #(path="R_ARRAY[252]");
+    endfeature
+    feature reg_R_ARRAY253;
+        subplan reg_R_ARRAY #(path="R_ARRAY[253]");
+    endfeature
+    feature reg_R_ARRAY254;
+        subplan reg_R_ARRAY #(path="R_ARRAY[254]");
+    endfeature
+    feature reg_R_ARRAY255;
+        subplan reg_R_ARRAY #(path="R_ARRAY[255]");
+    endfeature
+endplan
+
+
