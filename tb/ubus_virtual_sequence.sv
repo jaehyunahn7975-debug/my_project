@@ -16,9 +16,6 @@ class ubus_virtual_sequence extends uvm_sequence;
     function new(string name="ubus_virtual_sequence");
 	super.new(name);
 //          `uvm_fatal("NO_CONFIG", "Failed to get num_transactions from config_db")
-    endfunction
- 
-    virtual task body();
 	//CREATE ALL SEQUENCE
 	m_incr_read_seq	    = incr_read_byte_seq::type_id::create("m_incr_read_seq");
 	if (!m_incr_read_seq.randomize())
@@ -30,6 +27,10 @@ class ubus_virtual_sequence extends uvm_sequence;
 	m_rmw_seq	    = read_modify_write_seq::type_id::create("m_incr_rwr_seq");
 	s_slave_seq	    = ubus_slave_sequence::type_id::create("s_slave_seq");
 
+
+    endfunction
+ 
+    virtual task body();
 	//SLAVE SEQUENCE START
 	`uvm_info("VIRTUAL_SEQ", "START SLAVE SEQUENCE", UVM_MEDIUM)
 	fork

@@ -31,8 +31,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	    `uvm_info("MST_DRV", $sformatf("\n%s",req.sprint()), UVM_MEDIUM)
 	    rsp.copy(req);
 	    rsp.set_id_info(req);
-	    seq_item_port.item_done();
-	    seq_item_port.put_response(rsp);
+	    seq_item_port.item_done(rsp);
 	end
 	`uvm_info("MST_DRV", "Run Phase Check", UVM_MEDIUM)
     endtask

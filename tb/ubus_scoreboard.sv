@@ -19,7 +19,7 @@ class ubus_scoreboard extends uvm_scoreboard;
 	exp_imp = new("exp_imp", this);
 	act_imp = new("act_imp", this);
 	if(!uvm_config_db#(ubus_slave_sequence)::get(this, "", "slv_seq_handle", slv_seq))
-	    `uvm_fatal("NOSEQ", "Failed to get slave_sequence handle")
+	    `uvm_fatal("noseq", "failed to get slave_sequence handle")
 	
     endfunction
 // doing transaction from master(exp)

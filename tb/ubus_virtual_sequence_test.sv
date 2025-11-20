@@ -19,7 +19,7 @@ class ubus_virtual_sequence_test extends uvm_test;
 //
 	s_slave_seq = ubus_slave_sequence::type_id::create("s_slave_seq");
 	virtual_sequence.s_slave_seq = s_slave_seq;
-	uvm_config_db#(ubus_slave_sequence)::set(this, "env.scoreboard", "slv_seq_handle", virtual_sequence.s_slave_seq);
+	uvm_config_db#(ubus_slave_sequence)::set(this, "*", "slv_seq_handle", virtual_sequence.s_slave_seq);
     endfunction
     
     //presimulation Configuration
