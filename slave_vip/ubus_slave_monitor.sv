@@ -3,7 +3,7 @@ class ubus_slave_monitor extends uvm_monitor;
     `uvm_component_utils(ubus_slave_monitor)
     
     //---create environment--//
-    virtual ubus_if vif;
+    virtual ubus_if.slv_mp  vif;
     ubus_transfer   req;
     
     //UVM_analysis_port//
@@ -25,7 +25,7 @@ class ubus_slave_monitor extends uvm_monitor;
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
 	req = ubus_transfer::type_id::create("req");
-	if (!uvm_config_db#(virtual ubus_if)::get(this,"","vif", vif))
+	if (!uvm_config_db#(virtual ubus_if.slv_mp)::get(this,"","vif", vif))
 	`uvm_fatal("NOVIF", "virtual interface not set for monitor");
     endfunction
     
@@ -47,10 +47,14 @@ class ubus_slave_monitor extends uvm_monitor;
 			@(posedge vif.ubus_clock);
 			tr.data[i] = vif.ubus_data;
 		    end
+		    request_aport.write(tr);
+		    @(posedge vif.ubus_clock);
+		    item_collected_port.write(tr);
 	        end
-	        `uvm_info("SLV_MON", $sformatf("publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)
-	        request_aport.write(tr);
-	        item_collected_port.write(tr);
+		else if (tr.read) begin
+		    request_aport.write(tr);
+		end
+	        `uvm_info("SLV_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)
 	    end
 	end
 	`uvm_info("SLV_MON", "Run Phase Check", UVM_MEDIUM)

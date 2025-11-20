@@ -4,7 +4,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
     `uvm_component_utils(ubus_master_driver)
 
     //--create envirionment--/
-    virtual ubus_if	vif;
+    virtual ubus_if.mst_mp	vif;
 
     //----constructor---//
     function new(string name, uvm_component parent);
@@ -13,7 +13,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
-	if(!uvm_config_db#(virtual ubus_if)::get(this, "", "vif", vif)) begin
+	if(!uvm_config_db#(virtual ubus_if.mst_mp)::get(this, "", "vif", vif)) begin
 		`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
 	end
     endfunction

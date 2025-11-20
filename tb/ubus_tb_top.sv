@@ -1,18 +1,43 @@
 `timescale 1ns/1ps;
+module dummy_dut (
+    ubus_if.slv_mp  mst_if,
+    ubus_if.mst_mp  slv_if
+    );
+    assign slv_if.ubus_addr	= mst_if.ubus_addr;
+    assign slv_if.ubus_size	= mst_if.ubus_size;
+    assign slv_if.ubus_read	= mst_if.ubus_read;
+    assign slv_if.ubus_write	= mst_if.ubus_write;
+    assign slv_if.ubus_bip	= mst_if.ubus_bip;
+    alias slv_if.ubus_data	= mst_if.ubus_data;
+    assign mst_if.ubus_state	= slv_if.ubus_state;
+    assign mst_if.ubus_error	= slv_if.ubus_error;
+
+endmodule
+
 module ubus_tb_top;
     // ---------- UVM Package Import     ---------- \\
     import uvm_pkg::*;
     import ubus_agent_pkg::*;
     import ubus_env_pkg::*;
     import ubus_test_pkg::*;
-    
-    ubus_if vif();
+   
+    logic   clk; 
+    logic   rst; 
+    ubus_if m_vif(clk, rst);
+    ubus_if s_vif(clk, rst);
+   
+   dummy_dut u_dut (
+    .mst_if (m_vif.slv_mp), 
+    .slv_if (s_vif.mst_mp)
+    );
+     
     int num_write_trans;
     int num_read_trans;
     int num_inc_write_trans;
     int num_inc_read_trans;
-    initial vif.ubus_clock = 0;
-    always #5 vif.ubus_clock = ~vif.ubus_clock;
+    initial clk = 0;
+    initial rst = 0;
+    always #5 clk = ~clk;
     
    //---------- Simulation Start Block ---------- \\
     initial begin
@@ -34,7 +59,8 @@ module ubus_tb_top;
 	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_INC_READ_TRANSACTION : %d",num_inc_read_trans), UVM_LOW)
 	    uvm_config_db#(int)::set(null, "*", "num_inc_read_trans", num_inc_read_trans);
 	end
-	uvm_config_db#(virtual ubus_if)::set(null, "*", "vif", vif);
+	uvm_config_db#(virtual ubus_if.mst_mp)::set(null, "*.master_agent*", "vif", m_vif);
+	uvm_config_db#(virtual ubus_if.slv_mp)::set(null, "*.slave_agent*", "vif", s_vif);
 	run_test();
     end
 

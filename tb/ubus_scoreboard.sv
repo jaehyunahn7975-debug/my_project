@@ -19,28 +19,28 @@ class ubus_scoreboard extends uvm_scoreboard;
 	exp_imp = new("exp_imp", this);
 	act_imp = new("act_imp", this);
 	if(!uvm_config_db#(ubus_slave_sequence)::get(this, "", "slv_seq_handle", slv_seq))
-		`uvm_fatal("NOSEQ", "Failed to get slave_sequence handle")
+	    `uvm_fatal("NOSEQ", "Failed to get slave_sequence handle")
 	
     endfunction
 // doing transaction from master(exp)
+//  function void write_exp(ubus_transfer tr);
+//      `uvm_info("SB.EXP", $sformatf("EXP : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
+//      if(tr.write) begin
+//          foreach(tr.data[i])
+//      	m_mem[tr.addr+i] = tr.data[i];
+//          num_writes++;
+//      end
+//  endfunction
+    //do transaction from slave(act)
     function void write_exp(ubus_transfer tr);
 	`uvm_info("SB.EXP", $sformatf("EXP : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
-	if(tr.write) begin
-	    foreach(tr.data[i])
-		m_mem[tr.addr+i] = tr.data[i];
-	    num_writes++;
-	end
-    endfunction
-    //do transaction from slave(act)
-    function void write_act(ubus_transfer tr);
-	`uvm_info("SB.ACT", $sformatf("ACT : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
 //Act read data 
 	if(tr.read) begin
 	    foreach(tr.data[i]) begin
 		int unsigned a = tr.addr + i;
 		if(slv_seq.m_mem.exists(a)) begin
-			assert(slv_seq.m_mem[a] == tr.data[i]) begin
-		   `uvm_info("SCOREBOARD", $sformatf("READ OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW);  
+		    assert(slv_seq.m_mem[a] == tr.data[i]) begin
+			`uvm_info("SCOREBOARD_MATCH", $sformatf("READ OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW);  
 		    end
 		    else `uvm_error("SCOREBOARD",$sformatf("READ mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
 		end 
@@ -49,22 +49,27 @@ class ubus_scoreboard extends uvm_scoreboard;
 	    end
 	    num_reads++;
 	end
+    endfunction
 //act(real) write vs exp write
+    function void write_act(ubus_transfer tr);
+	`uvm_info("SB.ACT", $sformatf("ACT : addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data),UVM_LOW)
 	if (tr.write) begin
 	    foreach (tr.data[i]) begin
 		int unsigned a = tr.addr + i;
-		if(m_mem.exists(a)) begin
-			assert(m_mem[a] == tr.data[i]) begin
-		    `uvm_info("SCOREBOARD_MATCH", $sformatf("WRITE OK @0x%0h exp=%0h = act=%0h", a, m_mem[a], tr.data[i]), UVM_LOW); 
+		if(slv_seq.m_mem.exists(a)) begin
+			assert(slv_seq.m_mem[a] == tr.data[i]) begin
+		    `uvm_info("SCOREBOARD_MATCH", $sformatf("WRITE OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW); 
 		    end 
-		    else `uvm_error("SCOREBOARD",$sformatf("WRITE mismatch @0x%0h exp=%0h act=%0h", a, m_mem[a], tr.data[i]));
+		    else `uvm_error("SCOREBOARD",$sformatf("WRITE mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
 		end 
 		else begin
 		//no exp : warning or reset
 		    `uvm_warning("SCOREBOARD", $sformatf("No EXP for WRITE @0x%0h; adopting ACT as EXP", a))
-		    m_mem[a] = tr.data[i] ;
+//    slv_seq.m_mem[a] = tr.data[i] ;
+   `uvm_info("SCB_DEBUG", $sformatf("I am looking at Sequence ID [%0d]. Mem is empty.", slv_seq.get_inst_id()), UVM_NONE)
 		end
 	    end
+	    num_writes++;
 	end
     endfunction
     

@@ -3,7 +3,7 @@ class ubus_master_monitor extends uvm_monitor;
     `uvm_component_utils(ubus_master_monitor)
 
     //---	create envirionment	--//
-    virtual ubus_if vif;
+    virtual ubus_if.mst_mp vif;
     ubus_transfer req;
 
     ///UVM_analysis port///
@@ -23,7 +23,7 @@ class ubus_master_monitor extends uvm_monitor;
     //Component Creation & Configuration//
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
-	if (!uvm_config_db#(virtual ubus_if)::get(this, "", "vif", vif)) begin
+	if (!uvm_config_db#(virtual ubus_if.mst_mp)::get(this, "", "vif", vif)) begin
 	    `uvm_fatal("NOVIF", "No virtual interface specified for this monitor instance") 
 	end
     endfunction
@@ -60,9 +60,9 @@ class ubus_master_monitor extends uvm_monitor;
 			@(posedge vif.ubus_clock);
 			req.data[i] = vif.ubus_data;
 		    end
+		    item_collected_port.write(req);
 		end
 		`uvm_info("MST_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%b", req.addr, req.size, req.read, req.write), UVM_LOW)
-		item_collected_port.write(req);
 	    end
 	end
 	`uvm_info("MST_MON", "Run Phase Check", UVM_MEDIUM)

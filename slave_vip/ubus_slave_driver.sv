@@ -1,7 +1,7 @@
 class ubus_slave_driver extends uvm_driver #(ubus_transfer);
     `uvm_component_utils(ubus_slave_driver)
     
-    virtual ubus_if vif;
+    virtual ubus_if.slv_mp vif;
     ubus_transfer rsp;
 
     function new(string name, uvm_component parent);
@@ -10,7 +10,7 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
     
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
-	if (!uvm_config_db#(virtual ubus_if)::get(this,"","vif",vif))
+	if (!uvm_config_db#(virtual ubus_if.slv_mp)::get(this,"","vif",vif))
 	`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
     endfunction
     
@@ -45,6 +45,7 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 	    `uvm_info("SLV_DRV", "PUT DATA INTERFACE", UVM_MEDIUM)
 	    @(posedge vif.ubus_clock);
 	    vif.ubus_error  <= 'z;
+	    vif.ubus_data   <= 'z;
 	end
 //	`uvm_info("SLV_DRV", "PUT DATA INTERFACE END", UVM_LOW) 
 //	vif.ubus_data   <= 'z;
