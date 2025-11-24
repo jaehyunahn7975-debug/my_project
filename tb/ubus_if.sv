@@ -9,22 +9,25 @@ interface ubus_if #(parameter ADDR_WIDTH = 16, DATA_WIDTH = 8)
     wire ubus_state;
     wire ubus_error;
     
-    clocking cb @(posedge ubus_clock);
-	default input #1step output #1step;
-	output ubus_addr, ubus_size, ubus_read, ubus_write, ubus_bip, ubus_data;
-	input  ubus_state, ubus_error;
+    clocking monitor_cb @(posedge ubus_clock);
+	default input #1step;
+	input	ubus_addr,  ubus_size,	ubus_read,  ubus_write,	ubus_bip;
+	input	ubus_data;
+	input	ubus_state, ubus_error;
     endclocking
     
     modport mst_mp (
+	clocking    monitor_cb,
 	input	ubus_clock, ubus_reset,
-	output	ubus_addr, ubus_size, ubus_read, ubus_write, ubus_bip,
+	output	ubus_addr,  ubus_size,	ubus_read,  ubus_write,	ubus_bip,
 	inout	ubus_data,
 	input	ubus_state, ubus_error
     );
     
     modport slv_mp (
+	clocking    monitor_cb,
 	input	ubus_clock, ubus_reset,
-	input	ubus_addr, ubus_size, ubus_read, ubus_write, ubus_bip,
+	input	ubus_addr,  ubus_size,	ubus_read,  ubus_write,	ubus_bip,
 	inout	ubus_data,
 	output	ubus_state, ubus_error
     );

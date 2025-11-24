@@ -34,28 +34,26 @@ class ubus_slave_monitor extends uvm_monitor;
 	ubus_transfer tr;
 	tr = ubus_transfer::type_id::create("slv_mon_tr");
 	forever begin
-	    @(posedge vif.ubus_clock);
-	    if (vif.ubus_read || vif.ubus_write) begin
-	        tr.addr    = vif.ubus_addr;
-	        tr.size    = 2**vif.ubus_size;
-	        tr.read    = vif.ubus_read;
-	        tr.write   = vif.ubus_write;
-	        tr.data    = new[tr.size];
+	    @(vif.monitor_cb iff vif.monitor_cb.ubus_read || vif.monitor_cb.ubus_write);
+	    tr.addr    = vif.monitor_cb.ubus_addr;
+	    tr.size    = 2**vif.monitor_cb.ubus_size;
+	    tr.read    = vif.monitor_cb.ubus_read;
+	    tr.write   = vif.monitor_cb.ubus_write;
+	    tr.data    = new[tr.size];
 	    //write: master drive data, slave is same timing sample
-	        if(tr.write) begin
-		   foreach(tr.data[i]) begin
-			@(posedge vif.ubus_clock);
-			tr.data[i] = vif.ubus_data;
-		    end
-		    request_aport.write(tr);
-		    @(posedge vif.ubus_clock);
-		    item_collected_port.write(tr);
+	    if(tr.write) begin
+	       foreach(tr.data[i]) begin
+	    	@(vif.monitor_cb);
+	    	tr.data[i] = vif.monitor_cb.ubus_data;
 	        end
-		else if (tr.read) begin
-		    request_aport.write(tr);
-		end
-	        `uvm_info("SLV_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)
+	        request_aport.write(tr);
+	        @(vif.monitor_cb);
+	        item_collected_port.write(tr);
 	    end
+	    else if (tr.read) begin
+	        request_aport.write(tr);
+	    end
+	    `uvm_info("SLV_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)
 	end
 	`uvm_info("SLV_MON", "Run Phase Check", UVM_MEDIUM)
     endtask

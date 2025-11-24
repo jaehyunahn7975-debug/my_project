@@ -22,7 +22,7 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 		req.read    == 1;
 		req.error   == 0;
 	    };
-	    req.print();
+	    `uvm_info("MST_SEQ", $sformatf("\n%s",req.sprint()), UVM_MEDIUM)
 	    finish_item(req);
 	    get_response(rsp);
 	    `uvm_info("MST_SEQ", $sformatf("READ : addr = 0x%0h, size = %0d, data = %p", rsp.addr, rsp.size, rsp.data), UVM_MEDIUM)
@@ -41,7 +41,7 @@ class ubus_master_read_word_seq extends uvm_sequence #(ubus_transfer);
 //	finish_item(req);
 //	`uvm_info("MST_SEQ", "SEQUENCE AFTER FINISH ITEM", UVM_MEDIUM)
 	
-  	#100ns;
+	#10ns;
     endtask
 
 endclass

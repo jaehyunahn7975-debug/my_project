@@ -54,7 +54,7 @@ else
 endif
 
 run:
-	./simv +ntb_random_seed=${seed} ${runtime_switches}
+	./simv +ntb_random_seed=${seed} ${runtime_switches} +fsdb+delta
 
 random: simv
 	./simv +ntb_random_seed_automatic ${runtime_switches}

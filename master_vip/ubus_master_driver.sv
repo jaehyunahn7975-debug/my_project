@@ -14,7 +14,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
     function void build_phase(uvm_phase phase);
 	super.build_phase(phase);
 	if(!uvm_config_db#(virtual ubus_if.mst_mp)::get(this, "", "vif", vif)) begin
-		`uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
+	    `uvm_fatal("NOVIF", "No virtual interface specified for this driver instance")
 	end
     endfunction
 
@@ -51,7 +51,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	//data phase//
 	if (tr.write) begin
 	    for(int i = 0; i < tr.size; i++) begin
-		@(posedge vif.ubus_clock);
+		@(posedge vif.ubus_clock iff vif.ubus_state == 0);
 		vif.ubus_write	<= 0;
 		vif.ubus_read	<= 0;
 		vif.ubus_addr	<= 'z;
@@ -63,13 +63,13 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	end else if (tr.read) begin
 	    if (tr.data.size() != tr.size) tr.data = new[tr.size];
 	    for ( int i = 0; i < tr.size; i++) begin
-		@(posedge vif.ubus_clock);
+		@(posedge vif.ubus_clock iff vif.ubus_state == 0);
 		vif.ubus_write	<= 0;
 		vif.ubus_read	<= 0;
 		vif.ubus_addr	<= 'z;
 		vif.ubus_size	<= 'z;
 		vif.ubus_bip    <= (i == tr.size-1) ? 0 : 1;
-		#1step;
+  		#1step;
 		tr.data[i]	= vif.ubus_data;
 		`uvm_info("MST_DRV", "DRIVER GET READ DATA", UVM_MEDIUM)
 	    end
