@@ -31,7 +31,7 @@
 
   make test = ubus_read_test
 
-  make test = ubus_virtual_sequence
+  make test = ubus_virtual_sequence_test
 ```
 * 파형 확인
 ```
@@ -122,7 +122,7 @@ Slave: ubus_slave_monitor → request_fifo → ubus_slave_sequence → ubus_slav
 | `ubus_master_write_word_seq` | `addr`로 4비트(워드) 쓰기 수행  | 일반적으로 응답이 필요 없음(로그만 출력 가능)                                              |
 | `ubus_slave_sequence`        | FIFO의 요청을 소비해 `rsp` 생성 | 읽기: 메모리 모델에서 데이터 채움 / 쓰기: 메모리 업데이트 후 `start_item/finish_item(rsp)`      |
 
-## 🔗 데이터 흐름(핵심 경로)
+## 🔗 데이터 흐름(read/write seq)
 
 Master(READ)
 ubus_master_read_word_seq.body() → start_item(req)/finish_item(req)
@@ -135,7 +135,7 @@ ubus_slave_monitor(버스 관측) → request_aport.write(req)
 → rsp 구성 → start_item(rsp)/finish_item(rsp) → ubus_slave_driver.get_next_item(rsp)
 → 읽기/쓰기 응답을 버스에 구동
 
-## 🔗 Virtual Sequence 데이터 흐름(업데이트버전)
+## 🔗 Virtual Sequence 데이터 흐름
 1) Virtual Sequence start
 2) Slave Sequence 동작 (초기 세팅/대기)
 3) Master inc_write/read_seq 동작
@@ -147,7 +147,7 @@ ubus_slave_monitor(버스 관측) → request_aport.write(req)
 
 * ubus_virtual_sequence.sv
 
-``` 여러러 master 시퀀스(incr_read_byte_seq.sv, incr_write_byte_seq.sv, incr_read_write_read_seq.sv, read_modify_write_seq.sv)를 순차/조합적으로 실행.```
+``` 여러 master 시퀀스(incr_read_byte_seq.sv, incr_write_byte_seq.sv, incr_read_write_read_seq.sv, read_modify_write_seq.sv)를 순차/조합적으로 실행.```
 
 * ubus_virtual_sequencer.sv
 
@@ -267,14 +267,8 @@ make all
 ### 컴파일만
 make compile
 
-### 사용자 지정 테스트/시드/verbosity
-make run test=ubus_read_test  seed=1  verbosity=UVM_MEDIUM
-
-### 쓰기 테스트
-make run test=ubus_write_test
-
-### 매 실행마다 랜덤 시드
-make random test=ubus_read_test
+### 사용자 지정 테스트/verbosity
+make test=ubus_read_test verbosity=UVM_MEDIUM
 
 ### 정리
 make clean
@@ -362,44 +356,3 @@ Master/Slave VIP는 독립 개발 가능, env 레벨에서 조립(컴포지션)
 
 스코어보드 연결(item_collected_port)을 통해 E2E 데이터 검증 확장 가능
 
-
-
-#### readme기본문법, 지울예정정
-----
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin http://gitlab.sogang.com/uvm_tb_project/ssuvm.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](http://gitlab.sogang.com/uvm_tb_project/ssuvm/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
