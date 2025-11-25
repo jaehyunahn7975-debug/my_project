@@ -19,8 +19,7 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 	forever begin
 	    @(posedge vif.ubus_clock iff (vif.ubus_read == 1 || vif.ubus_write == 1));
 	    if (vif.ubus_read) begin
-		vif.ubus_state <= 1;
-//	  	@(posedge vif.ubus_clock);
+		vif.ubus_state	<= 1;
 		seq_item_port.get_next_item(rsp);
 		drive_read_response(rsp);
 		seq_item_port.item_done();
@@ -29,8 +28,6 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 //@(posedge vif.ubus_clock);
 		rsp.addr    = vif.ubus_addr;
 		rsp.size    = 2**vif.ubus_size;
-		vif.ubus_state <= 1;
-//	  	@(posedge vif.ubus_clock);
 		drive_write_response(rsp);
 		seq_item_port.get_next_item(rsp);
 		seq_item_port.item_done();
@@ -43,6 +40,10 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 	`uvm_info("SLV_DRV", "Processing READ transaction", UVM_MEDIUM)
 	`uvm_info("SLV_DRV", $sformatf("\n%s",rsp.sprint()), UVM_MEDIUM)
 	for (int i = 0; i < rsp.size; i++) begin
+	    repeat(rsp.state[i]) begin
+		vif.ubus_state	<= 1;
+		@(posedge vif.ubus_clock);
+	    end
 	    vif.ubus_state  <= 0;
 	    vif.ubus_data   <= rsp.data[i];
 	    vif.ubus_error  <= rsp.error;
@@ -56,6 +57,10 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
     task drive_write_response(ubus_transfer rsp);
 	`uvm_info("SLV_DRV", "Processing WRITE transaction", UVM_MEDIUM)
 	for (int i = 0; i < rsp.size; i++) begin
+	    repeat(rsp.state[i]) begin
+		vif.ubus_state	<= 1;
+		@(posedge vif.ubus_clock);
+	    end
 	    vif.ubus_state  <= 0;
 	    vif.ubus_error  <= rsp.error;
 	    @(posedge vif.ubus_clock);

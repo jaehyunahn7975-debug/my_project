@@ -4,7 +4,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     int unsigned m_mem[int unsigned];
     ubus_transfer req;
     ubus_transfer rsp;
-    
+    int no_wait; 
     function new(string name="ubus_slave_sequence");
 	super.new(name);
 	req = ubus_transfer::type_id::create("req");
@@ -14,6 +14,9 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
     virtual task body();
 	forever begin
 	    p_sequencer.request_fifo.get(req);
+	    if (!uvm_config_db#(int)::get(m_sequencer, "", "no_wait", no_wait)) begin
+		no_wait = 0; // default 값
+	    end
 	    `uvm_info("SLV_SEQ", "SEQUENCE GET DATA", UVM_MEDIUM)
 	    start_item(rsp);
 	    rsp.addr = req.addr;
@@ -23,8 +26,16 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 	    rsp.data = new[req.size];
 	    rsp.error = 0;
 	    rsp.state = new[req.size];
+	    if (no_wait) begin
+		if (!rsp.randomize(state) with {
+		    foreach (state[i]) state[i]==0;
+		    }) `uvm_error("SLV_SEQ","Randomize Failed")
+		end
+	    else begin
+		if (!rsp.randomize(state))
+		    `uvm_error("SLV_SEQ","Randomize Failed")
+	    end
 	    for (int i = 0; i < req.size; i++) begin
-	        rsp.state[i] = 1;
 	        if (req.write) begin
 		    `uvm_info("SLV_SEQ", "SEQUENCE WRITE DATA BRING", UVM_MEDIUM)
 		    m_mem[req.addr + i] = req.data[i];

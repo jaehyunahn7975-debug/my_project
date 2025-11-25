@@ -43,7 +43,7 @@ class ubus_slave_monitor extends uvm_monitor;
 	    //write: master drive data, slave is same timing sample
 	    if(tr.write) begin
 	       foreach(tr.data[i]) begin
-	    	@(vif.monitor_cb);
+	    	@(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
 	    	tr.data[i] = vif.monitor_cb.ubus_data;
 	        end
 	        request_aport.write(tr);
@@ -51,6 +51,7 @@ class ubus_slave_monitor extends uvm_monitor;
 	        item_collected_port.write(tr);
 	    end
 	    else if (tr.read) begin
+	//    	@(vif.monitor_cb);
 	        request_aport.write(tr);
 	    end
 	    `uvm_info("SLV_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%0b data=%p", tr.addr, tr.size, tr.read, tr.write, tr.data), UVM_LOW)

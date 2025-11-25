@@ -75,7 +75,7 @@ class ubus_master_driver extends uvm_driver #(ubus_transfer);
 	    end
 	end
 	//deassert //
-	@(posedge vif.ubus_clock);
+	@(posedge vif.ubus_clock iff vif.ubus_state == 0);
 	vif.ubus_data	<= 'z;
     endtask
 endclass

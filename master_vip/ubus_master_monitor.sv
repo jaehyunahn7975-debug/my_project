@@ -49,8 +49,8 @@ class ubus_master_monitor extends uvm_monitor;
 	    //write = posedge sample//
 	        for(int i = 0; i < req.size; i++ ) begin
 //	    	@(posedge vif.monitor_cb.ubus_clock);
-	    	@(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
-	    	req.data[i] = vif.monitor_cb.ubus_data;
+		   @(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
+		   req.data[i] = vif.monitor_cb.ubus_data;
 	        end
 	    end
 	    if (req.read) begin
@@ -58,8 +58,8 @@ class ubus_master_monitor extends uvm_monitor;
 	        for (int i = 0; i< req.size; i++) begin
 //	    	wait (vif.monitor_cb.ubus_state == 0);
 	    	//@(posedge vif.monitor_cb.ubus_clock);
-	    	@(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
-	    	req.data[i] = vif.monitor_cb.ubus_data;
+		   @(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
+		   req.data[i] = vif.monitor_cb.ubus_data;
 	        end
 	        item_collected_port.write(req);
 	    end
