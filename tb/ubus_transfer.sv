@@ -6,7 +6,7 @@ class ubus_transfer extends uvm_sequence_item;
     rand bit	     		read; 
     rand bit	     		write; 
     rand bit		[ 7:0]  data    [];
-    rand bit			state   [];
+    rand int unsigned		state   [];
     rand bit			error; 
 
 // ----------    Constructor       ---------- \\
@@ -15,10 +15,13 @@ class ubus_transfer extends uvm_sequence_item;
     endfunction
 
 // ----------	    Constraint	   ---------- \\
-    constraint cst_size   { size	    inside	{1,2,4,8}   ;}
-    constraint cst_rdwr   { {write,read}    !=		2'b11	    ;}
-    constraint cst_data   { data.size()	    ==		size	    ;}
-    constraint cst_state  { state.size()    inside	{[1:8]}	    ;}
+    constraint cst_size		{ size	    inside	{1,2,4,8}   ;}
+    constraint cst_rdwr		{ {write,read}    !=		2'b11	    ;}
+    constraint cst_data		{ data.size()	    ==		size	    ;}
+    constraint cst_state	{ state.size()    inside	size	    ;}
+    constraint cst_state_time	{ foreach   (state[i]) 
+				{ state[i]  dist
+				{ 0 :/ 50, [1:2] :/ 30, [3:5] :/ 10, [6:8] :/ 7, [9:10] :/ 3};}}
 
 // ----------  UVM Macro Registration ---------- \\
     `uvm_object_utils_begin(ubus_transfer)

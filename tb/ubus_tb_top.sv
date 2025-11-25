@@ -35,6 +35,7 @@ module ubus_tb_top;
     int num_read_trans;
     int num_inc_write_trans;
     int num_inc_read_trans;
+    int no_wait;
     initial clk = 0;
     initial rst = 0;
     always #5 clk = ~clk;
@@ -59,6 +60,11 @@ module ubus_tb_top;
 	    `uvm_info("TB_TOP", $sformatf("Plusarg NUM_INC_READ_TRANSACTION : %d",num_inc_read_trans), UVM_LOW)
 	    uvm_config_db#(int)::set(null, "*", "num_inc_read_trans", num_inc_read_trans);
 	end
+	if ($value$plusargs("NO_WAIT=%d", no_wait)) begin
+	    `uvm_info("TB_TOP", $sformatf("Plusarg NO_WAIT : %d",no_wait), UVM_LOW)
+	    uvm_config_db#(int)::set(null, "*", "no_wait", no_wait);
+	end
+
 	uvm_config_db#(virtual ubus_if.mst_mp)::set(null, "*.master_agent*", "vif", m_vif);
 	uvm_config_db#(virtual ubus_if.slv_mp)::set(null, "*.slave_agent*", "vif", s_vif);
 	run_test();

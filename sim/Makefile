@@ -24,6 +24,7 @@ WRITE_COUNT =
 READ_COUNT =
 INC_WRITE_COUNT =
 INC_READ_COUNT =
+NO_WAIT =
 
 compile_switches = -sverilog -q -lca -debug_access+all+reverse -kdb +vcs+vcdpluson -timescale="1ns/100ps" -l comp.log -ntb_opts ${uvm_ver} ${DUT} ${TEST_TOP} +define+${uvm_defines}+${defines}
 runtime_switches = -l ${log} +UVM_TESTNAME=${test} +UVM_VERBOSITY=${verbosity} +${plus} +${trace} +${option} 
@@ -40,6 +41,10 @@ endif
 ifdef INC_READ_COUNT
 	runtime_switches += +INC_READ_COUNT=${INC_READ_COUNT}
 endif
+ifdef NO_WAIT
+	runtime_switches += +NO_WAIT=${NO_WAIT}
+endif
+
 
 
 all: clean simv run
