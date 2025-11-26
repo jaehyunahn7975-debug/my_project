@@ -45,9 +45,16 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 		@(posedge vif.ubus_clock);
 	    end
 	    vif.ubus_state  <= 0;
+	    if (rsp.error[i]) begin
+		vif.ubus_error <= 1'b1;
+		@(posedge vif.ubus_clock);
+		break;
+	    end
+	    else begin
 	    vif.ubus_data   <= rsp.data[i];
-	    vif.ubus_error  <= rsp.error;
+	    vif.ubus_error  <= rsp.error[i];
 	    @(posedge vif.ubus_clock);
+	    end
 	end
 	`uvm_info("SLV_DRV", "PUT DATA INTERFACE END", UVM_LOW) 
 	vif.ubus_data   <= 'z;
@@ -62,8 +69,15 @@ class ubus_slave_driver extends uvm_driver #(ubus_transfer);
 		@(posedge vif.ubus_clock);
 	    end
 	    vif.ubus_state  <= 0;
-	    vif.ubus_error  <= rsp.error;
+	    if (rsp.error[i]) begin
+		vif.ubus_error <= 1'b1;
+		@(posedge vif.ubus_clock);
+		break;
+	    end
+	    else begin
+	    vif.ubus_error  <= rsp.error[i];
 	    @(posedge vif.ubus_clock);
+	    end
 	end
 	vif.ubus_error  <= 'z;
     endtask: drive_write_response

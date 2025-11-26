@@ -20,6 +20,7 @@ package ubus_agent_pkg;
     `include "../tb/incr_write_byte_seq.sv"
     `include "../tb/incr_read_write_read_seq.sv"
     `include "../tb/read_modify_write_seq.sv"
+    `include "../tb/boundary_seq.sv"
     `include "../tb/ubus_virtual_sequencer.sv"
     `include "../tb/ubus_virtual_sequence.sv"
  

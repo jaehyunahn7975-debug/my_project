@@ -18,7 +18,9 @@ class ubus_master_write_word_seq extends uvm_sequence #(ubus_transfer);
 	        req.addr    == local::addr;
 	        req.write   == 1;
 	        req.read    == 0;
-	        req.error   == 0;
+		foreach (req.error[i]) {
+			req.error[i] == 0;
+		}
 	    };
 	    `uvm_info("MST_SEQ", $sformatf("\n%s",req.sprint()), UVM_MEDIUM)
 	    finish_item(req);

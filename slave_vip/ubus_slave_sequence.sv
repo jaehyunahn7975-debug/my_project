@@ -10,7 +10,25 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 	req = ubus_transfer::type_id::create("req");
 	rsp = ubus_transfer::type_id::create("rsp");
     endfunction
-    
+   
+    virtual function bit is_error_condition(ubus_transfer req, int unsigned idx);
+    int point;
+    point = req.addr + idx;
+
+    if (req.addr > 16'hFFFF)
+	    return 1'b1;
+    if (!(req.size inside {1,2,4,8}))
+	    return 1'b1;
+    if (point > 16'hFFFF)
+	    return 1'b1;
+
+    return 1'b0;
+    endfunction
+
+
+
+
+
     virtual task body();
 	forever begin
 	    p_sequencer.request_fifo.get(req);
@@ -24,7 +42,7 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 	    rsp.read = req.read;
 	    rsp.write= req.write;
 	    rsp.data = new[req.size];
-	    rsp.error = 0;
+	    rsp.error = new[req.size];
 	    rsp.state = new[req.size];
 	    if (no_wait) begin
 		if (!rsp.randomize(state) with {
@@ -36,6 +54,12 @@ class ubus_slave_sequence extends uvm_sequence #(ubus_transfer);
 		    `uvm_error("SLV_SEQ","Randomize Failed")
 	    end
 	    for (int i = 0; i < req.size; i++) begin
+
+		if (is_error_condition(req, i)) begin
+		    rsp.error[i] = 1'b1;
+		    `uvm_info("SLV_SEQ", $sformatf("INjecting ERROR for addr=0x%0h beat=%0d", req.addr + i, i), UVM_MEDIUM)
+		    break;
+		end
 	        if (req.write) begin
 		    `uvm_info("SLV_SEQ", "SEQUENCE WRITE DATA BRING", UVM_MEDIUM)
 		    m_mem[req.addr + i] = req.data[i];

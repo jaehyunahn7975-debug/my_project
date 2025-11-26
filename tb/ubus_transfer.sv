@@ -7,7 +7,7 @@ class ubus_transfer extends uvm_sequence_item;
     rand bit	     		write; 
     rand bit		[ 7:0]  data    [];
     rand int unsigned		state   [];
-    rand bit			error; 
+    rand bit			error	[]; 
 
 // ----------    Constructor       ---------- \\
     function new(string name="ubus_transfer");
@@ -29,7 +29,7 @@ class ubus_transfer extends uvm_sequence_item;
 	`uvm_field_int(size	, UVM_DEFAULT)
 	`uvm_field_int(read	, UVM_DEFAULT)
 	`uvm_field_int(write    , UVM_DEFAULT)
-	`uvm_field_int(error    , UVM_DEFAULT)
+	`uvm_field_array_int(error    , UVM_DEFAULT)
 	`uvm_field_array_int(data   , UVM_DEFAULT)
 	`uvm_field_array_int(state  , UVM_DEFAULT)
     `uvm_object_utils_end

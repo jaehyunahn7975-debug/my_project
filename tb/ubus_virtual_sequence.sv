@@ -7,7 +7,8 @@ class ubus_virtual_sequence extends uvm_sequence;
     incr_read_write_read_seq	m_incr_rwr_seq;
     read_modify_write_seq	m_rmw_seq;
     ubus_slave_sequence		s_slave_seq;
-    
+    boundary_seq		m_boundary_seq;
+
     int num_write_trans=1; 
     int num_read_trans=1; 
     int num_inc_write_trans; 
@@ -26,7 +27,7 @@ class ubus_virtual_sequence extends uvm_sequence;
 	m_incr_rwr_seq	    = incr_read_write_read_seq::type_id::create("m_incr_rwr_seq");
 	m_rmw_seq	    = read_modify_write_seq::type_id::create("m_incr_rwr_seq");
 	s_slave_seq	    = ubus_slave_sequence::type_id::create("s_slave_seq");
-
+	m_boundary_seq	    = boundary_seq::type_id::create("m_boundary_seq");
 
     endfunction
  
@@ -83,6 +84,10 @@ class ubus_virtual_sequence extends uvm_sequence;
 	//MASTER READ-MODIFIED-WRITE START
 	`uvm_info("VIRTUAL_SEQ", "START RMW SEQUENCE", UVM_MEDIUM)
 	m_rmw_seq.start(p_sequencer.master_sequencer);
+
+	//boundary sequence start
+	`uvm_info("VIRTUAL_SEQ", "START BOUNDARY SEQUENCE", UVM_MEDIUM)
+	m_boundary_seq.start(p_sequencer.master_sequencer);
     endtask
 
 endclass
