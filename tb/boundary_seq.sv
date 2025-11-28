@@ -5,24 +5,13 @@ class boundary_seq extends ubus_base_sequence;
 	super.new(name);
     endfunction
 
-    rand bit [15:0] start_address = 16'h1000;
+    incr_read_byte_seq	read0;
+    incr_write_byte_seq	write0;
+    rand bit [15:0] start_address = 16'hffff;
 
     virtual task body();
-	ubus_transfer req,rsp;
-	req = ubus_transfer::type_id::create("req");
-	rsp = ubus_transfer::type_id::create("rsp");
-	start_item(req);
-
-	req.addr = 16'hFFFE;
-	req.size = 4;
-	req.read = 1'b1;
-	req.write = 1'b0;
-	foreach (req.error[i])
-		req.error[i] = 0;
-
-	finish_item(req);
-
-	get_response(rsp);
-	`uvm_info("MST_ERR_SEQ", $sformatf("READ : addr = 0x%0h size = %0d data = %p error = %0p", rsp.addr, rsp.size, rsp.data, rsp.error), UVM_MEDIUM)
+	
+	`uvm_do_with(read0,	{ count == 1; start_address == local::start_address; })
+	`uvm_do_with(write0,	{ count == 1; start_address == local::start_address; })
     endtask
 endclass

@@ -38,14 +38,18 @@ class ubus_scoreboard extends uvm_scoreboard;
 	if(tr.read) begin
 	    foreach(tr.data[i]) begin
 		int unsigned a = tr.addr + i;
+		if(tr.error[i]) begin
+			`uvm_error("SCOREBOARD_ERROR", $sformatf("Error Signal detected Addr:%0h data=%0h", tr.addr+i, tr.data[i]));  
+			break;
+		end
 		if(slv_seq.m_mem.exists(a)) begin
 		    assert(slv_seq.m_mem[a] == tr.data[i]) begin
 			`uvm_info("SCOREBOARD_MATCH", $sformatf("READ OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW);  
 		    end
-		    else `uvm_error("SCOREBOARD",$sformatf("READ mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
+		    else `uvm_error("SCOREBOARD_MISMATCH",$sformatf("READ mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
 		end 
 		else 
-		    `uvm_warning("SCOREBOARD", $sformatf("No data in slabve memory @0x%0h", a))
+		    `uvm_warning("SCOREBOARD_WARNING", $sformatf("No data in slabve memory @0x%0h", a))
 	    end
 	    num_reads++;
 	end
@@ -56,15 +60,19 @@ class ubus_scoreboard extends uvm_scoreboard;
 	if (tr.write) begin
 	    foreach (tr.data[i]) begin
 		int unsigned a = tr.addr + i;
+		if(tr.error[i]) begin
+			`uvm_error("SCOREBOARD_ERROR", $sformatf("Error Signal detected Addr:%0h data=%0h", tr.addr+i, tr.data[i]));  
+			break;
+		end
 		if(slv_seq.m_mem.exists(a)) begin
 			assert(slv_seq.m_mem[a] == tr.data[i]) begin
 		    `uvm_info("SCOREBOARD_MATCH", $sformatf("WRITE OK @0x%0h exp=%0h = act=%0h", a, slv_seq.m_mem[a], tr.data[i]), UVM_LOW); 
 		    end 
-		    else `uvm_error("SCOREBOARD",$sformatf("WRITE mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
+		    else `uvm_error("SCOREBOARD_MISMATCH",$sformatf("WRITE mismatch @0x%0h exp=%0h act=%0h", a, slv_seq.m_mem[a], tr.data[i]));
 		end 
 		else begin
 		//no exp : warning or reset
-		    `uvm_warning("SCOREBOARD", $sformatf("No EXP for WRITE @0x%0h; adopting ACT as EXP", a))
+		    `uvm_warning("SCOREBOARD_WARNING", $sformatf("No EXP for WRITE @0x%0h; adopting ACT as EXP", a))
 //    slv_seq.m_mem[a] = tr.data[i] ;
    `uvm_info("SCB_DEBUG", $sformatf("I am looking at Sequence ID [%0d]. Mem is empty.", slv_seq.get_inst_id()), UVM_NONE)
 		end

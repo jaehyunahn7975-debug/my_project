@@ -86,8 +86,11 @@ class ubus_virtual_sequence extends uvm_sequence;
 	m_rmw_seq.start(p_sequencer.master_sequencer);
 
 	//boundary sequence start
+	repeat(5) begin
 	`uvm_info("VIRTUAL_SEQ", "START BOUNDARY SEQUENCE", UVM_MEDIUM)
 	m_boundary_seq.start(p_sequencer.master_sequencer);
+	end
+	m_incr_read_seq.start(p_sequencer.master_sequencer);
     endtask
 
 endclass

@@ -43,6 +43,7 @@ class ubus_master_monitor extends uvm_monitor;
 	    req.read    = vif.monitor_cb.ubus_read;
 	    req.write   = vif.monitor_cb.ubus_write;
 	    req.data    = new[req.size];
+	    req.error   = new[req.size];
 	    
 	    //timing control//
 	    if (req.write) begin
@@ -58,9 +59,16 @@ class ubus_master_monitor extends uvm_monitor;
 	        for (int i = 0; i< req.size; i++) begin
 //	    	wait (vif.monitor_cb.ubus_state == 0);
 	    	//@(posedge vif.monitor_cb.ubus_clock);
-		   @(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
+		    @(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
+		    if (vif.monitor_cb.ubus_error) begin
+			req.error[i] = vif.monitor_cb.ubus_error;
+			break;
+		    end
+		    else
+			req.error[i] = vif.monitor_cb.ubus_error;
 		   req.data[i] = vif.monitor_cb.ubus_data;
 	        end
+		`uvm_info("MST_MON", $sformatf("\n%s",req.sprint()), UVM_MEDIUM)
 	        item_collected_port.write(req);
 	    end
 	    `uvm_info("MST_MON", $sformatf("Publishing trans addr=0x%0h size=%0d r=%0b w=%b", req.addr, req.size, req.read, req.write), UVM_LOW)

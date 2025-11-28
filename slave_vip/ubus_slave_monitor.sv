@@ -40,11 +40,20 @@ class ubus_slave_monitor extends uvm_monitor;
 	    tr.read    = vif.monitor_cb.ubus_read;
 	    tr.write   = vif.monitor_cb.ubus_write;
 	    tr.data    = new[tr.size];
+	    tr.error   = new[tr.size];
 	    //write: master drive data, slave is same timing sample
 	    if(tr.write) begin
-	       foreach(tr.data[i]) begin
-	    	@(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
-	    	tr.data[i] = vif.monitor_cb.ubus_data;
+		foreach(tr.data[i]) begin
+		    @(vif.monitor_cb iff vif.monitor_cb.ubus_state == 0);
+		    if (vif.monitor_cb.ubus_error) begin
+			tr.error[i] = vif.monitor_cb.ubus_error;
+			break;
+		    end
+		    else
+			tr.error[i] = vif.monitor_cb.ubus_error;
+
+		    tr.data[i] = vif.monitor_cb.ubus_data;
+		    tr.error[i] = vif.monitor_cb.ubus_error;
 	        end
 	        request_aport.write(tr);
 	        @(vif.monitor_cb);
